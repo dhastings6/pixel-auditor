@@ -1,0 +1,1995 @@
+{
+  "rule": {
+    "id": "RL763e278653d34f37b9f5ab23436d6b0c",
+    "type": "rules",
+    "attributes": {
+      "created_at": "2020-08-13T14:57:50.532Z",
+      "deleted_at": null,
+      "dirty": false,
+      "enabled": true,
+      "name": "0 global all beacons page views [dc][s.t][100]",
+      "published": true,
+      "published_at": null,
+      "revision_number": 0,
+      "updated_at": "2024-08-26T19:46:45.404Z",
+      "created_by_email": "pam.frei@wnco.com",
+      "created_by_display_name": "Pam Frei",
+      "updated_by_email": "Jenn.McClung@wnco.com",
+      "updated_by_display_name": "Jenn McClung",
+      "review_status": "unsubmitted"
+    },
+    "relationships": {
+      "libraries": {
+        "links": {
+          "related": "https://reactor.adobe.io/rules/RL763e278653d34f37b9f5ab23436d6b0c/libraries"
+        }
+      },
+      "revisions": {
+        "links": {
+          "related": "https://reactor.adobe.io/rules/RL763e278653d34f37b9f5ab23436d6b0c/revisions"
+        }
+      },
+      "notes": {
+        "links": {
+          "related": "https://reactor.adobe.io/rules/RL763e278653d34f37b9f5ab23436d6b0c/notes"
+        }
+      },
+      "property": {
+        "links": {
+          "related": "https://reactor.adobe.io/rules/RL763e278653d34f37b9f5ab23436d6b0c/property"
+        },
+        "data": {
+          "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+          "type": "properties"
+        }
+      },
+      "origin": {
+        "links": {
+          "related": "https://reactor.adobe.io/rules/RL763e278653d34f37b9f5ab23436d6b0c/origin"
+        },
+        "data": {
+          "id": "RL763e278653d34f37b9f5ab23436d6b0c",
+          "type": "rules"
+        }
+      },
+      "rule_components": {
+        "links": {
+          "related": "https://reactor.adobe.io/rules/RL763e278653d34f37b9f5ab23436d6b0c/rule_components"
+        }
+      }
+    },
+    "links": {
+      "property": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1",
+      "origin": "https://reactor.adobe.io/rules/RL763e278653d34f37b9f5ab23436d6b0c",
+      "self": "https://reactor.adobe.io/rules/RL763e278653d34f37b9f5ab23436d6b0c",
+      "rule_components": "https://reactor.adobe.io/rules/RL763e278653d34f37b9f5ab23436d6b0c/rule_components"
+    },
+    "meta": {
+      "latest_revision_number": 31
+    }
+  },
+  "rule_components": {
+    "data": [
+      {
+        "id": "RC8deb8d69b06b4b87b584874c6401d2e2",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:52.060Z",
+          "delegate_descriptor_id": "adobe-analytics::actions::set-variables",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "Adobe Analytics - Set Variables [cc]",
+          "negate": false,
+          "order": 0,
+          "rule_order": 50.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-08-26T19:46:45.390Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Jenn.McClung@wnco.com",
+          "updated_by_display_name": "Jenn McClung",
+          "settings": "{\"customSetup\":{\"source\":\"//prop28 previous pagename\\n//s.prop28=s.getPreviousValue(s.pageName,'s_gpv_pn'); //grabs value of previous apge on all PAGE VIEW BEACONS\\n//s.pageLoadPrevValue=s.prop28 //set on page views so when doPlugins runs for ALL BEACON, it grabs this value\\n\\n//event135 Maintenance Mode\\nif( _satellite.getVar('alerts: is maintenance mode (DL)') ){\\n  s.events = s.apl(s.events,\\\"event135\\\")\\n}\\n\\n//Start code to track events136, 137, and 139 for alerts/advisories\\nif (_satellite.getVar('alerts: travel advisory count (CC)')) {\\n    s.events = s.apl(s.events, 'event136=' + _satellite.getVar('alerts: travel advisory count (CC)'))\\n}\\nif (_satellite.getVar('alerts: system advisory count (CC)')) {\\n    s.events = s.apl(s.events,'event137=' + _satellite.getVar('alerts: system advisory count (CC)'))\\n}\\nif (_satellite.getVar('alerts: incident advisory count (CC)')) {\\n    s.events = s.apl(s.events,'event139=' + _satellite.getVar('alerts: incident advisory count (CC)'))\\n}\\nif (!s.events) {\\n  s.events = \\\"\\\";\\n}\\n\\n//eVar182 for informational message\\n//s.eVar182 = _satellite.getVar('informational_message[dl]') || _satellite.getVar('global: Informational message ID (CC)') || undefined;\\nvar mkdata = _satellite.getVar('informational_message[dl]');\\nvar dataa = _satellite.getVar('global: Informational message ID (CC)');\\nif (mkdata !== undefined \\u0026\\u0026 mkdata.length \\u003e 0) {\\n  s.eVar182 = mkdata;\\n}\\nelse if (dataa !== undefined \\u0026\\u0026 dataa.length \\u003e0){\\n  s.eVar182 = dataa;\\n}\\nelse {\\n  return false;\\n}\\n\\n//event141 informational message display\\nvar msg = _satellite.getVar('informational_message_display[dl]');\\nvar info =_satellite.getVar('global:informational message[dl]mktg_data');\\n  if (msg \\u003e0 || info \\u003e0 || dataa.length \\u003e0 || mkdata.length \\u003e 0) {\\n\\t   s.events = s.apl(s.events,\\\"event141\\\",\\\",\\\",1)\\n  }\\n\\n//event156 target calls\\nif (_satellite.getVar('target number of calls [dl]')) {\\n    if (s.events.length \\u003e 0) {\\n       s.events += ',';\\n    }\\n    s.events += 'event156=' + _satellite.getVar('target number of calls [dl]');\\n}\\n\\n//event157 failed target calls\\nif (_satellite.getVar('target number of failed calls [dl]')) {\\n    if (s.events.length \\u003e 0) {\\n       s.events += ',';\\n    }\\n    s.events += 'event157=' + _satellite.getVar('target number of failed calls [dl]');\\n}\"},\"trackerProperties\":{\"eVars\":[{\"name\":\"eVar5\",\"type\":\"value\",\"value\":\"%shape cookie value [cc]%\"},{\"name\":\"eVar7\",\"type\":\"value\",\"value\":\"%url without parameters (CC)%\"},{\"name\":\"eVar38\",\"type\":\"value\",\"value\":\"%query param: rrid (QP)%\"},{\"name\":\"eVar39\",\"type\":\"value\",\"value\":\"%query param: rmid (QP)%\"},{\"name\":\"eVar46\",\"type\":\"value\",\"value\":\"%query param: internal campaign (QP) %\"},{\"name\":\"eVar54\",\"type\":\"value\",\"value\":\"%query param: f (loyalty) (QP)%\"},{\"name\":\"eVar55\",\"type\":\"value\",\"value\":\"D=g\"},{\"name\":\"eVar57\",\"type\":\"value\",\"value\":\"%query param: ref (QP)%\"},{\"name\":\"eVar65\",\"type\":\"value\",\"value\":\"%query param: rsd (QP)%\"},{\"name\":\"eVar66\",\"type\":\"value\",\"value\":\"%query param: rr number (QP)%\"},{\"name\":\"eVar77\",\"type\":\"value\",\"value\":\"%query param: cbid [qp]%\"},{\"name\":\"eVar120\",\"type\":\"value\",\"value\":\"%lfmasrch [qp]%\"},{\"name\":\"eVar126\",\"type\":\"value\",\"value\":\"%chase prequal offer identifier [dl]%\"},{\"name\":\"eVar127\",\"type\":\"value\",\"value\":\"%chase prequal acquisition source code [dl]%\"},{\"name\":\"eVar156\",\"type\":\"value\",\"value\":\"%target timeout error [dl]%\"},{\"name\":\"eVar176\",\"type\":\"value\",\"value\":\"%query param: clk (QP)%\"},{\"name\":\"eVar180\",\"type\":\"value\",\"value\":\"%sig [qp]%\"},{\"name\":\"eVar247\",\"type\":\"value\",\"value\":\"%persadoVariationCode [qp]%\"}],\"props\":[{\"name\":\"prop55\",\"type\":\"value\",\"value\":\"D=g\"},{\"name\":\"prop60\",\"type\":\"value\",\"value\":\"%query param: clk (QP)%\"}],\"campaign\":{\"type\":\"value\",\"value\":\"%query param: src (QP)%\"}}}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC8deb8d69b06b4b87b584874c6401d2e2/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EPef068a8d6dd34a43866d9a80cc98baab",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC8deb8d69b06b4b87b584874c6401d2e2/updated_with_extension"
+            },
+            "data": {
+              "id": "EX5c40aa03e97d4aa590087b80f689a295",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC8deb8d69b06b4b87b584874c6401d2e2/extension"
+            },
+            "data": {
+              "id": "EX261e84088b1546fd97d061825b682e7f",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC8deb8d69b06b4b87b584874c6401d2e2/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC8deb8d69b06b4b87b584874c6401d2e2/origin"
+            },
+            "data": {
+              "id": "RC8deb8d69b06b4b87b584874c6401d2e2",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC8deb8d69b06b4b87b584874c6401d2e2/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EX261e84088b1546fd97d061825b682e7f",
+          "origin": "https://reactor.adobe.io/rule_components/RC8deb8d69b06b4b87b584874c6401d2e2",
+          "rules": "https://reactor.adobe.io/rule_components/RC8deb8d69b06b4b87b584874c6401d2e2/rules",
+          "self": "https://reactor.adobe.io/rule_components/RC8deb8d69b06b4b87b584874c6401d2e2"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RC4ce87a74615c4426963459cebf52fd0a",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:52.100Z",
+          "delegate_descriptor_id": "core::events::direct-call",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "dc force page view [100]",
+          "negate": false,
+          "order": 0,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:18.185Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"identifier\":\"force page view\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC4ce87a74615c4426963459cebf52fd0a/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC4ce87a74615c4426963459cebf52fd0a/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC4ce87a74615c4426963459cebf52fd0a/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC4ce87a74615c4426963459cebf52fd0a/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC4ce87a74615c4426963459cebf52fd0a/origin"
+            },
+            "data": {
+              "id": "RC4ce87a74615c4426963459cebf52fd0a",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC4ce87a74615c4426963459cebf52fd0a/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RC4ce87a74615c4426963459cebf52fd0a",
+          "rules": "https://reactor.adobe.io/rule_components/RC4ce87a74615c4426963459cebf52fd0a/rules",
+          "self": "https://reactor.adobe.io/rule_components/RC4ce87a74615c4426963459cebf52fd0a"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RC29a9991f95a1464d8c3d0228450b7961",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:52.092Z",
+          "delegate_descriptor_id": "adobe-analytics::actions::send-beacon",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "Adobe Analytics - Send Beacon",
+          "negate": false,
+          "order": 1,
+          "rule_order": 50.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:18.229Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"type\":\"page\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC29a9991f95a1464d8c3d0228450b7961/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EPef068a8d6dd34a43866d9a80cc98baab",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC29a9991f95a1464d8c3d0228450b7961/updated_with_extension"
+            },
+            "data": {
+              "id": "EXa27769971c0741449a7f5d4ea4d9821f",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC29a9991f95a1464d8c3d0228450b7961/extension"
+            },
+            "data": {
+              "id": "EX261e84088b1546fd97d061825b682e7f",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC29a9991f95a1464d8c3d0228450b7961/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC29a9991f95a1464d8c3d0228450b7961/origin"
+            },
+            "data": {
+              "id": "RC29a9991f95a1464d8c3d0228450b7961",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC29a9991f95a1464d8c3d0228450b7961/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EX261e84088b1546fd97d061825b682e7f",
+          "origin": "https://reactor.adobe.io/rule_components/RC29a9991f95a1464d8c3d0228450b7961",
+          "rules": "https://reactor.adobe.io/rule_components/RC29a9991f95a1464d8c3d0228450b7961/rules",
+          "self": "https://reactor.adobe.io/rule_components/RC29a9991f95a1464d8c3d0228450b7961"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RCfdccc4e0c15c40b099fa39243d315a74",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:52.335Z",
+          "delegate_descriptor_id": "core::events::direct-call",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "dc loyalty-unused-funds [100]",
+          "negate": false,
+          "order": 1,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:18.209Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"identifier\":\"loyalty-unused-funds\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCfdccc4e0c15c40b099fa39243d315a74/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCfdccc4e0c15c40b099fa39243d315a74/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCfdccc4e0c15c40b099fa39243d315a74/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCfdccc4e0c15c40b099fa39243d315a74/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCfdccc4e0c15c40b099fa39243d315a74/origin"
+            },
+            "data": {
+              "id": "RCfdccc4e0c15c40b099fa39243d315a74",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCfdccc4e0c15c40b099fa39243d315a74/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RCfdccc4e0c15c40b099fa39243d315a74",
+          "rules": "https://reactor.adobe.io/rule_components/RCfdccc4e0c15c40b099fa39243d315a74/rules",
+          "self": "https://reactor.adobe.io/rule_components/RCfdccc4e0c15c40b099fa39243d315a74"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RC6b97289cb7c449e9af4d1863f2629016",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:52.407Z",
+          "delegate_descriptor_id": "core::events::direct-call",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "dc loyalty-my-account [100]",
+          "negate": false,
+          "order": 2,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:18.213Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"identifier\":\"loyalty-my-account\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC6b97289cb7c449e9af4d1863f2629016/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC6b97289cb7c449e9af4d1863f2629016/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC6b97289cb7c449e9af4d1863f2629016/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC6b97289cb7c449e9af4d1863f2629016/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC6b97289cb7c449e9af4d1863f2629016/origin"
+            },
+            "data": {
+              "id": "RC6b97289cb7c449e9af4d1863f2629016",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC6b97289cb7c449e9af4d1863f2629016/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RC6b97289cb7c449e9af4d1863f2629016",
+          "rules": "https://reactor.adobe.io/rule_components/RC6b97289cb7c449e9af4d1863f2629016/rules",
+          "self": "https://reactor.adobe.io/rule_components/RC6b97289cb7c449e9af4d1863f2629016"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RC2ceb405f287440959ba9a8d70560d078",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:52.350Z",
+          "delegate_descriptor_id": "adobe-analytics::actions::clear-variables",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "Adobe Analytics - Clear Variables",
+          "negate": false,
+          "order": 2,
+          "rule_order": 50.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:18.229Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC2ceb405f287440959ba9a8d70560d078/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EPef068a8d6dd34a43866d9a80cc98baab",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC2ceb405f287440959ba9a8d70560d078/updated_with_extension"
+            },
+            "data": {
+              "id": "EXa27769971c0741449a7f5d4ea4d9821f",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC2ceb405f287440959ba9a8d70560d078/extension"
+            },
+            "data": {
+              "id": "EX261e84088b1546fd97d061825b682e7f",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC2ceb405f287440959ba9a8d70560d078/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC2ceb405f287440959ba9a8d70560d078/origin"
+            },
+            "data": {
+              "id": "RC2ceb405f287440959ba9a8d70560d078",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC2ceb405f287440959ba9a8d70560d078/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EX261e84088b1546fd97d061825b682e7f",
+          "origin": "https://reactor.adobe.io/rule_components/RC2ceb405f287440959ba9a8d70560d078",
+          "rules": "https://reactor.adobe.io/rule_components/RC2ceb405f287440959ba9a8d70560d078/rules",
+          "self": "https://reactor.adobe.io/rule_components/RC2ceb405f287440959ba9a8d70560d078"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RCfc5550decb714d958cd69c96100847a1",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:52.667Z",
+          "delegate_descriptor_id": "core::events::direct-call",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "dc loggedin-loyalty-myaccount-index [100]",
+          "negate": false,
+          "order": 3,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:18.558Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"identifier\":\"loggedin-loyalty-myaccount-index\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCfc5550decb714d958cd69c96100847a1/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCfc5550decb714d958cd69c96100847a1/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCfc5550decb714d958cd69c96100847a1/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCfc5550decb714d958cd69c96100847a1/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCfc5550decb714d958cd69c96100847a1/origin"
+            },
+            "data": {
+              "id": "RCfc5550decb714d958cd69c96100847a1",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCfc5550decb714d958cd69c96100847a1/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RCfc5550decb714d958cd69c96100847a1",
+          "rules": "https://reactor.adobe.io/rule_components/RCfc5550decb714d958cd69c96100847a1/rules",
+          "self": "https://reactor.adobe.io/rule_components/RCfc5550decb714d958cd69c96100847a1"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RC311deec9ccdb4dff860e82c0748e170c",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:52.650Z",
+          "delegate_descriptor_id": "core::events::direct-call",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "dc loggedin-loyalty-myaccount-past-flight-details [100]",
+          "negate": false,
+          "order": 4,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:18.556Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"identifier\":\"loggedin-loyalty-myaccount-past-flight-details\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC311deec9ccdb4dff860e82c0748e170c/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC311deec9ccdb4dff860e82c0748e170c/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC311deec9ccdb4dff860e82c0748e170c/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC311deec9ccdb4dff860e82c0748e170c/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC311deec9ccdb4dff860e82c0748e170c/origin"
+            },
+            "data": {
+              "id": "RC311deec9ccdb4dff860e82c0748e170c",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC311deec9ccdb4dff860e82c0748e170c/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RC311deec9ccdb4dff860e82c0748e170c",
+          "rules": "https://reactor.adobe.io/rule_components/RC311deec9ccdb4dff860e82c0748e170c/rules",
+          "self": "https://reactor.adobe.io/rule_components/RC311deec9ccdb4dff860e82c0748e170c"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RC8a67c362eb774f11af83743ddaf88f10",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:52.670Z",
+          "delegate_descriptor_id": "core::events::custom-code",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "cc unused funds total value [dl]",
+          "negate": false,
+          "order": 5,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:18.350Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"source\":\"if(_satellite.track(\\\"unused funds total value [dl]\\\"))\\n{\\n  trigger();\\n}\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC8a67c362eb774f11af83743ddaf88f10/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC8a67c362eb774f11af83743ddaf88f10/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC8a67c362eb774f11af83743ddaf88f10/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC8a67c362eb774f11af83743ddaf88f10/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC8a67c362eb774f11af83743ddaf88f10/origin"
+            },
+            "data": {
+              "id": "RC8a67c362eb774f11af83743ddaf88f10",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC8a67c362eb774f11af83743ddaf88f10/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RC8a67c362eb774f11af83743ddaf88f10",
+          "rules": "https://reactor.adobe.io/rule_components/RC8a67c362eb774f11af83743ddaf88f10/rules",
+          "self": "https://reactor.adobe.io/rule_components/RC8a67c362eb774f11af83743ddaf88f10"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RC00c789e04b9e4f99a345949673fafcde",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:52.716Z",
+          "delegate_descriptor_id": "core::events::direct-call",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "dc loggedin-loyalty-myaccount-profile-communications [100]",
+          "negate": false,
+          "order": 6,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:18.729Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"identifier\":\"loggedin-loyalty-myaccount-profile-communications\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC00c789e04b9e4f99a345949673fafcde/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC00c789e04b9e4f99a345949673fafcde/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC00c789e04b9e4f99a345949673fafcde/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC00c789e04b9e4f99a345949673fafcde/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC00c789e04b9e4f99a345949673fafcde/origin"
+            },
+            "data": {
+              "id": "RC00c789e04b9e4f99a345949673fafcde",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC00c789e04b9e4f99a345949673fafcde/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RC00c789e04b9e4f99a345949673fafcde",
+          "rules": "https://reactor.adobe.io/rule_components/RC00c789e04b9e4f99a345949673fafcde/rules",
+          "self": "https://reactor.adobe.io/rule_components/RC00c789e04b9e4f99a345949673fafcde"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RCb181ff43821b4453948e647d537ad2df",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:52.696Z",
+          "delegate_descriptor_id": "core::events::direct-call",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "dc loggedin-loyalty-myaccount-profile-frequent-travelers [100]",
+          "negate": false,
+          "order": 7,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:18.805Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"identifier\":\"loggedin-loyalty-myaccount-profile-frequent-travelers\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCb181ff43821b4453948e647d537ad2df/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCb181ff43821b4453948e647d537ad2df/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCb181ff43821b4453948e647d537ad2df/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCb181ff43821b4453948e647d537ad2df/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCb181ff43821b4453948e647d537ad2df/origin"
+            },
+            "data": {
+              "id": "RCb181ff43821b4453948e647d537ad2df",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCb181ff43821b4453948e647d537ad2df/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RCb181ff43821b4453948e647d537ad2df",
+          "rules": "https://reactor.adobe.io/rule_components/RCb181ff43821b4453948e647d537ad2df/rules",
+          "self": "https://reactor.adobe.io/rule_components/RCb181ff43821b4453948e647d537ad2df"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RC5f6e354a548942acbc924cf1c9d7dd14",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:52.922Z",
+          "delegate_descriptor_id": "core::events::direct-call",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "dc loggedin-loyalty-myaccount-profile-personal [100]",
+          "negate": false,
+          "order": 8,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:18.769Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"identifier\":\"loggedin-loyalty-myaccount-profile-personal\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC5f6e354a548942acbc924cf1c9d7dd14/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC5f6e354a548942acbc924cf1c9d7dd14/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC5f6e354a548942acbc924cf1c9d7dd14/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC5f6e354a548942acbc924cf1c9d7dd14/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC5f6e354a548942acbc924cf1c9d7dd14/origin"
+            },
+            "data": {
+              "id": "RC5f6e354a548942acbc924cf1c9d7dd14",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC5f6e354a548942acbc924cf1c9d7dd14/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RC5f6e354a548942acbc924cf1c9d7dd14",
+          "rules": "https://reactor.adobe.io/rule_components/RC5f6e354a548942acbc924cf1c9d7dd14/rules",
+          "self": "https://reactor.adobe.io/rule_components/RC5f6e354a548942acbc924cf1c9d7dd14"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RCc5e8468cb5ab42c193601bafc42d991c",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:53.379Z",
+          "delegate_descriptor_id": "core::events::direct-call",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "dc loggedin-loyalty-myaccount-profile-security [100]",
+          "negate": false,
+          "order": 9,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:19.237Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"identifier\":\"loggedin-loyalty-myaccount-profile-security\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCc5e8468cb5ab42c193601bafc42d991c/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCc5e8468cb5ab42c193601bafc42d991c/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCc5e8468cb5ab42c193601bafc42d991c/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCc5e8468cb5ab42c193601bafc42d991c/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCc5e8468cb5ab42c193601bafc42d991c/origin"
+            },
+            "data": {
+              "id": "RCc5e8468cb5ab42c193601bafc42d991c",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCc5e8468cb5ab42c193601bafc42d991c/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RCc5e8468cb5ab42c193601bafc42d991c",
+          "rules": "https://reactor.adobe.io/rule_components/RCc5e8468cb5ab42c193601bafc42d991c/rules",
+          "self": "https://reactor.adobe.io/rule_components/RCc5e8468cb5ab42c193601bafc42d991c"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RC9daa4107ce174f61bf460100bd1c82d9",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:53.155Z",
+          "delegate_descriptor_id": "core::events::direct-call",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "dc loggedin-loyalty-myaccount-profile-travel [100]",
+          "negate": false,
+          "order": 10,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:19.137Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"identifier\":\"loggedin-loyalty-myaccount-profile-travel\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC9daa4107ce174f61bf460100bd1c82d9/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC9daa4107ce174f61bf460100bd1c82d9/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC9daa4107ce174f61bf460100bd1c82d9/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC9daa4107ce174f61bf460100bd1c82d9/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC9daa4107ce174f61bf460100bd1c82d9/origin"
+            },
+            "data": {
+              "id": "RC9daa4107ce174f61bf460100bd1c82d9",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC9daa4107ce174f61bf460100bd1c82d9/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RC9daa4107ce174f61bf460100bd1c82d9",
+          "rules": "https://reactor.adobe.io/rule_components/RC9daa4107ce174f61bf460100bd1c82d9/rules",
+          "self": "https://reactor.adobe.io/rule_components/RC9daa4107ce174f61bf460100bd1c82d9"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RCdcbaef5ef35d44338264b1764761dcfa",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:52.934Z",
+          "delegate_descriptor_id": "core::events::direct-call",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "dc loggedin-loyalty-myaccount-promotion-detail [100]",
+          "negate": false,
+          "order": 11,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:18.877Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"identifier\":\"loggedin-loyalty-myaccount-promotion-detail\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCdcbaef5ef35d44338264b1764761dcfa/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCdcbaef5ef35d44338264b1764761dcfa/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCdcbaef5ef35d44338264b1764761dcfa/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCdcbaef5ef35d44338264b1764761dcfa/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCdcbaef5ef35d44338264b1764761dcfa/origin"
+            },
+            "data": {
+              "id": "RCdcbaef5ef35d44338264b1764761dcfa",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCdcbaef5ef35d44338264b1764761dcfa/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RCdcbaef5ef35d44338264b1764761dcfa",
+          "rules": "https://reactor.adobe.io/rule_components/RCdcbaef5ef35d44338264b1764761dcfa/rules",
+          "self": "https://reactor.adobe.io/rule_components/RCdcbaef5ef35d44338264b1764761dcfa"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RC5869843c304f41ae880eaaefe517b363",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:52.938Z",
+          "delegate_descriptor_id": "core::events::direct-call",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "dc loggedin-loyalty-myaccount-rapid-rewards [100]",
+          "negate": false,
+          "order": 12,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:19.439Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"identifier\":\"loggedin-loyalty-myaccount-rapid-rewards\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC5869843c304f41ae880eaaefe517b363/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC5869843c304f41ae880eaaefe517b363/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC5869843c304f41ae880eaaefe517b363/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC5869843c304f41ae880eaaefe517b363/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC5869843c304f41ae880eaaefe517b363/origin"
+            },
+            "data": {
+              "id": "RC5869843c304f41ae880eaaefe517b363",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC5869843c304f41ae880eaaefe517b363/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RC5869843c304f41ae880eaaefe517b363",
+          "rules": "https://reactor.adobe.io/rule_components/RC5869843c304f41ae880eaaefe517b363/rules",
+          "self": "https://reactor.adobe.io/rule_components/RC5869843c304f41ae880eaaefe517b363"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RCf681a1d449e04e6ca1a8ee4f50e0419f",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:52.989Z",
+          "delegate_descriptor_id": "core::events::direct-call",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "dc loggedin-loyalty-myaccount-trips [100]",
+          "negate": false,
+          "order": 13,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:19.379Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"identifier\":\"loggedin-loyalty-myaccount-trips\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCf681a1d449e04e6ca1a8ee4f50e0419f/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCf681a1d449e04e6ca1a8ee4f50e0419f/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCf681a1d449e04e6ca1a8ee4f50e0419f/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCf681a1d449e04e6ca1a8ee4f50e0419f/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCf681a1d449e04e6ca1a8ee4f50e0419f/origin"
+            },
+            "data": {
+              "id": "RCf681a1d449e04e6ca1a8ee4f50e0419f",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RCf681a1d449e04e6ca1a8ee4f50e0419f/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RCf681a1d449e04e6ca1a8ee4f50e0419f",
+          "rules": "https://reactor.adobe.io/rule_components/RCf681a1d449e04e6ca1a8ee4f50e0419f/rules",
+          "self": "https://reactor.adobe.io/rule_components/RCf681a1d449e04e6ca1a8ee4f50e0419f"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RC75b92d854b004b11933fa9856d083cd7",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-13T14:57:53.166Z",
+          "delegate_descriptor_id": "core::events::direct-call",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "dc low-fare-calendar-select-dates [100]",
+          "negate": false,
+          "order": 14,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:19.497Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"identifier\":\"low-fare-calendar-select-dates\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC75b92d854b004b11933fa9856d083cd7/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC75b92d854b004b11933fa9856d083cd7/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC75b92d854b004b11933fa9856d083cd7/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC75b92d854b004b11933fa9856d083cd7/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC75b92d854b004b11933fa9856d083cd7/origin"
+            },
+            "data": {
+              "id": "RC75b92d854b004b11933fa9856d083cd7",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC75b92d854b004b11933fa9856d083cd7/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RC75b92d854b004b11933fa9856d083cd7",
+          "rules": "https://reactor.adobe.io/rule_components/RC75b92d854b004b11933fa9856d083cd7/rules",
+          "self": "https://reactor.adobe.io/rule_components/RC75b92d854b004b11933fa9856d083cd7"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RC3ac1896a83b54a0ca7391cf018ef7b61",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-08-21T17:33:48.782Z",
+          "delegate_descriptor_id": "core::events::direct-call",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "dc loggedin-loyalty-myaccount-travel-funds [100]",
+          "negate": false,
+          "order": 15,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:19.767Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"identifier\":\"loggedin-loyalty-myaccount-travel-funds\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3ac1896a83b54a0ca7391cf018ef7b61/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3ac1896a83b54a0ca7391cf018ef7b61/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3ac1896a83b54a0ca7391cf018ef7b61/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3ac1896a83b54a0ca7391cf018ef7b61/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3ac1896a83b54a0ca7391cf018ef7b61/origin"
+            },
+            "data": {
+              "id": "RC3ac1896a83b54a0ca7391cf018ef7b61",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3ac1896a83b54a0ca7391cf018ef7b61/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RC3ac1896a83b54a0ca7391cf018ef7b61",
+          "rules": "https://reactor.adobe.io/rule_components/RC3ac1896a83b54a0ca7391cf018ef7b61/rules",
+          "self": "https://reactor.adobe.io/rule_components/RC3ac1896a83b54a0ca7391cf018ef7b61"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RC3c82e96d33e64d3f891f839fcfa8cd50",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2020-09-24T20:14:46.536Z",
+          "delegate_descriptor_id": "core::events::direct-call",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "dc static-page [100]",
+          "negate": false,
+          "order": 16,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:19.948Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"identifier\":\"static-page\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3c82e96d33e64d3f891f839fcfa8cd50/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3c82e96d33e64d3f891f839fcfa8cd50/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3c82e96d33e64d3f891f839fcfa8cd50/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3c82e96d33e64d3f891f839fcfa8cd50/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3c82e96d33e64d3f891f839fcfa8cd50/origin"
+            },
+            "data": {
+              "id": "RC3c82e96d33e64d3f891f839fcfa8cd50",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3c82e96d33e64d3f891f839fcfa8cd50/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RC3c82e96d33e64d3f891f839fcfa8cd50",
+          "rules": "https://reactor.adobe.io/rule_components/RC3c82e96d33e64d3f891f839fcfa8cd50/rules",
+          "self": "https://reactor.adobe.io/rule_components/RC3c82e96d33e64d3f891f839fcfa8cd50"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      },
+      {
+        "id": "RC3346ef36857248a6836300bdc1d97e34",
+        "type": "rule_components",
+        "attributes": {
+          "created_at": "2021-03-19T14:50:01.915Z",
+          "delegate_descriptor_id": "core::events::direct-call",
+          "deleted_at": null,
+          "dirty": false,
+          "name": "dc TOOL:CHCK:contact tracing [100]",
+          "negate": false,
+          "order": 17,
+          "rule_order": 100.0,
+          "timeout": 2000,
+          "delay_next": true,
+          "published": true,
+          "published_at": null,
+          "revision_number": 0,
+          "updated_at": "2024-04-18T18:50:19.555Z",
+          "created_by_email": "pam.frei@wnco.com",
+          "created_by_display_name": "Pam Frei",
+          "updated_by_email": "Peter.Xie@wnco.com",
+          "updated_by_display_name": "Peter Xie",
+          "settings": "{\"identifier\":\"TOOL:CHCK:contact tracing\"}"
+        },
+        "relationships": {
+          "updated_with_extension_package": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3346ef36857248a6836300bdc1d97e34/updated_with_extension_package"
+            },
+            "data": {
+              "id": "EP1fdd2a6ec2ae468fb1d2cac08df65f83",
+              "type": "extension_packages"
+            }
+          },
+          "updated_with_extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3346ef36857248a6836300bdc1d97e34/updated_with_extension"
+            },
+            "data": {
+              "id": "EX40c36f55d2be4645ace1b21d1e5b399c",
+              "type": "extensions"
+            }
+          },
+          "extension": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3346ef36857248a6836300bdc1d97e34/extension"
+            },
+            "data": {
+              "id": "EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+              "type": "extensions"
+            }
+          },
+          "notes": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3346ef36857248a6836300bdc1d97e34/notes"
+            }
+          },
+          "origin": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3346ef36857248a6836300bdc1d97e34/origin"
+            },
+            "data": {
+              "id": "RC3346ef36857248a6836300bdc1d97e34",
+              "type": "rule_components"
+            }
+          },
+          "property": {
+            "links": {
+              "related": "https://reactor.adobe.io/properties/PRe7dded73abf54750a52c54bc6fbb26e1"
+            },
+            "data": {
+              "id": "PRe7dded73abf54750a52c54bc6fbb26e1",
+              "type": "properties"
+            }
+          },
+          "rules": {
+            "links": {
+              "related": "https://reactor.adobe.io/rule_components/RC3346ef36857248a6836300bdc1d97e34/rules"
+            }
+          }
+        },
+        "links": {
+          "extension": "https://reactor.adobe.io/extensions/EXcf6dfb4c183443bfbfcd6f05ddc2bda8",
+          "origin": "https://reactor.adobe.io/rule_components/RC3346ef36857248a6836300bdc1d97e34",
+          "rules": "https://reactor.adobe.io/rule_components/RC3346ef36857248a6836300bdc1d97e34/rules",
+          "self": "https://reactor.adobe.io/rule_components/RC3346ef36857248a6836300bdc1d97e34"
+        },
+        "meta": {
+          "latest_revision_number": 31
+        }
+      }
+    ],
+    "meta": {
+      "pagination": {
+        "current_page": 1,
+        "next_page": null,
+        "prev_page": null,
+        "total_pages": 1,
+        "total_count": 21
+      }
+    }
+  }
+}

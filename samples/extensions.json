@@ -1,0 +1,445 @@
+{
+    "qualtrics-website-feedback": {
+        "displayName": "Qualtrics Website Feedback",
+        "hostedLibFilesBaseUrl": "/swa-resources/scripts/analytics//b52dfd6476cb/21df05686c51/c41a219961ec/hostedLibFiles/EP3037080b2f514c82a49a8eab77b5a00e/",
+        "modules": {
+            "qualtrics-website-feedback/src/lib/actions/loadProject.js": {
+                "name": "load-project",
+                "displayName": "Load Project"
+            }
+        }
+    },
+    "branch-mobile-growth": {
+        "displayName": "Branch Experiences and Measurement",
+        "hostedLibFilesBaseUrl": "/swa-resources/scripts/analytics//b52dfd6476cb/21df05686c51/c41a219961ec/hostedLibFiles/EPad82b7d1d70e4654a88646f5ed9844f4/",
+        "settings": {
+            "branchKey": "key_test_kiCmZHbV9GYaXUX4au1dMeoewweY08T9",
+            "subscriptionStatus": true
+        },
+        "modules": {}
+    },
+    "adobe-mcid": {
+        "displayName": "Experience Cloud ID Service",
+        "hostedLibFilesBaseUrl": "/swa-resources/scripts/analytics//b52dfd6476cb/21df05686c51/c41a219961ec/hostedLibFiles/EP31a59fd25d824db7be52972a70e94c1c/",
+        "settings": {
+            "orgId": "65D316D751E563EC0A490D4C@AdobeOrg",
+            "variables": [
+                {
+                    "name": "marketingCloudServer",
+                    "value": "metrics.southwest.com"
+                },
+                {
+                    "name": "trackingServer",
+                    "value": "metrics.southwest.com"
+                },
+                {
+                    "name": "marketingCloudServerSecure",
+                    "value": "smetrics.southwest.com"
+                },
+                {
+                    "name": "trackingServerSecure",
+                    "value": "smetrics.southwest.com"
+                },
+                {
+                    "name": "overwriteCrossDomainMCIDAndAID",
+                    "value": "true"
+                }
+            ],
+            "doesOptInApply": true,
+            "previousPermissions": "%OptanonWrapper%"
+        },
+        "modules": {
+            "adobe-mcid/src/lib/dataElements/ecid.js": {
+                "name": "ecid",
+                "displayName": "ECID"
+            },
+            "adobe-mcid/src/lib/actions/setCustomerIds.js": {
+                "name": "set-customer-ids",
+                "displayName": "Set Customer IDs"
+            },
+            "adobe-mcid/src/lib/sharedModules/mcidInstance.js": {
+                "name": "mcid-instance",
+                "shared": true
+            },
+            "adobe-mcid/src/lib/codeLibrary/VisitorAPI.js": {},
+            "adobe-mcid/src/view/utils/timeUnits.js": {}
+        }
+    },
+    "core": {
+        "displayName": "Core",
+        "hostedLibFilesBaseUrl": "/swa-resources/scripts/analytics//b52dfd6476cb/21df05686c51/c41a219961ec/hostedLibFiles/EP1fdd2a6ec2ae468fb1d2cac08df65f83/",
+        "modules": {
+            "core/src/lib/dataElements/customCode.js": {
+                "name": "custom-code",
+                "displayName": "Custom Code"
+            },
+            "core/src/lib/dataElements/javascriptVariable.js": {
+                "name": "javascript-variable",
+                "displayName": "JavaScript Variable"
+            },
+            "core/src/lib/dataElements/queryStringParameter.js": {
+                "name": "query-string-parameter",
+                "displayName": "Query String Parameter"
+            },
+            "core/src/lib/dataElements/cookie.js": {
+                "name": "cookie",
+                "displayName": "Cookie"
+            },
+            "core/src/lib/dataElements/domAttribute.js": {
+                "name": "dom-attribute",
+                "displayName": "DOM Attribute"
+            },
+            "core/src/lib/dataElements/randomNumber.js": {
+                "name": "random-number",
+                "displayName": "Random Number"
+            },
+            "core/src/lib/events/directCall.js": {
+                "name": "direct-call",
+                "displayName": "Direct Call"
+            },
+            "core/src/lib/conditions/customCode.js": {
+                "name": "custom-code",
+                "displayName": "Custom Code"
+            },
+            "core/src/lib/conditions/valueComparison.js": {
+                "name": "value-comparison",
+                "displayName": "Value Comparison"
+            },
+            "core/src/lib/events/customEvent.js": {
+                "name": "custom-event",
+                "displayName": "Custom Event"
+            },
+            "core/src/lib/conditions/variable.js": {
+                "name": "variable",
+                "displayName": "Variable"
+            },
+            "core/src/lib/conditions/cookie.js": {
+                "name": "cookie",
+                "displayName": "Cookie"
+            },
+            "core/src/lib/conditions/queryStringParameter.js": {
+                "name": "query-string-parameter",
+                "displayName": "Query String Parameter"
+            },
+            "core/src/lib/actions/customCode.js": {
+                "name": "custom-code",
+                "displayName": "Custom Code"
+            },
+            "core/src/lib/conditions/path.js": {
+                "name": "path",
+                "displayName": "Path Without Query String"
+            },
+            "core/src/lib/events/windowLoaded.js": {
+                "name": "window-loaded",
+                "displayName": "Window Loaded"
+            },
+            "core/src/lib/events/click.js": {
+                "name": "click",
+                "displayName": "Click"
+            },
+            "core/src/lib/events/dataElementChange.js": {
+                "name": "data-element-change",
+                "displayName": "Data Element Change"
+            },
+            "core/src/lib/events/elementExists.js": {
+                "name": "element-exists",
+                "displayName": "Element Exists"
+            },
+            "core/src/lib/events/libraryLoaded.js": {
+                "name": "library-loaded",
+                "displayName": "Library Loaded (Page Top)"
+            },
+            "core/src/lib/events/hover.js": {
+                "name": "hover",
+                "displayName": "Hover"
+            },
+            "core/src/lib/events/customCode.js": {
+                "name": "custom-code",
+                "displayName": "Custom Code"
+            },
+            "core/src/lib/events/domReady.js": {
+                "name": "dom-ready",
+                "displayName": "DOM Ready"
+            },
+            "core/src/lib/events/historyChange.js": {
+                "name": "history-change",
+                "displayName": "History Change"
+            },
+            "core/src/lib/events/pageBottom.js": {
+                "name": "page-bottom",
+                "displayName": "Page Bottom"
+            },
+            "core/src/lib/helpers/getObjectProperty.js": {},
+            "core/src/lib/helpers/stringAndNumberUtils.js": {},
+            "core/src/lib/events/helpers/createBubbly.js": {},
+            "core/src/lib/events/helpers/weakMap.js": {},
+            "core/src/lib/events/helpers/matchesProperties.js": {},
+            "core/src/lib/events/helpers/matchesSelector.js": {},
+            "core/src/lib/helpers/textMatch.js": {},
+            "core/src/lib/actions/helpers/decorateCode.js": {},
+            "core/src/lib/actions/helpers/loadCodeSequentially.js": {},
+            "core/node_modules/postscribe/dist/postscribe.js": {},
+            "core/src/lib/actions/helpers/unescapeHtmlCode.js": {},
+            "core/src/lib/helpers/findPageScript.js": {},
+            "core/src/lib/actions/helpers/decorators/decorateGlobalJavaScriptCode.js": {},
+            "core/src/lib/actions/helpers/decorators/decorateNonGlobalJavaScriptCode.js": {},
+            "core/src/lib/actions/helpers/decorators/decorateHtmlCode.js": {},
+            "core/src/lib/actions/helpers/getSourceByUrl.js": {},
+            "core/src/lib/events/helpers/pageLifecycleEvents.js": {},
+            "core/src/lib/events/helpers/liveQuerySelector.js": {},
+            "core/src/lib/events/helpers/once.js": {},
+            "core/src/lib/events/helpers/debounce.js": {}
+        }
+    },
+    "rokt": {
+        "displayName": "Rokt",
+        "hostedLibFilesBaseUrl": "/swa-resources/scripts/analytics//b52dfd6476cb/21df05686c51/c41a219961ec/hostedLibFiles/EP5cc445dc6e5846d4a4368e6bf2a3c7ee/",
+        "settings": {
+            "attributes": {
+                "city": "%ROKT data_confirmationcity%",
+                "ccbin": "",
+                "email": "%ROKT data_confirmationEmail%",
+                "state": "",
+                "amount": "%ROKT data_confirmationamount%",
+                "mobile": "%ROKT data_phoneNumber%",
+                "country": "US",
+                "zipcode": "%ROKT data_confirmationzipOrPostalCode%",
+                "emailmd5": "",
+                "language": "%ROKT data_confirmationlanguage%",
+                "lastname": "%ROKT data_confirmationlastName%",
+                "cartItems": "",
+                "firstname": "%ROKT data_confirmationfirstName%",
+                "emailsha256": " ",
+                "paymenttype": "%ROKT data_confirmationpaymentype%",
+                "billingzipcode": "",
+                "confirmationref": "%ROKT data_confirmationNumber%",
+                "passbackconversiontrackingid": ""
+            },
+            "engagements": {
+                "email": ""
+            },
+            "configurations": {
+                "sandbox": false,
+                "accountId": "3327700254172651520",
+                "noTargeting": "",
+                "noFunctional": ""
+            },
+            "customAttributes": [
+                {
+                    "name": "accountNumber",
+                    "value": "%ROKT data_confirmationmemberNumber%"
+                },
+                {
+                    "name": "deviceType",
+                    "value": "%ROKT data_confirmationdeviceType%"
+                },
+                {
+                    "name": "traveldate",
+                    "value": "%ROKT data_confirmationtraveldate%"
+                },
+                {
+                    "name": "traveltime",
+                    "value": "%ROKT data_confirmationtraveltime%"
+                },
+                {
+                    "name": "destcity",
+                    "value": ""
+                },
+                {
+                    "name": "destairport",
+                    "value": "%ROKT data_confirmationdestairport%"
+                },
+                {
+                    "name": "departcity",
+                    "value": ""
+                },
+                {
+                    "name": "departairport",
+                    "value": "%ROKT data_confirmationdepartairport%"
+                },
+                {
+                    "name": "pax",
+                    "value": "%ROKT data_confirmationpax%"
+                },
+                {
+                    "name": "loyaltytier",
+                    "value": "%ROKT data_confirmationmembertier%"
+                },
+                {
+                    "name": "travelclass",
+                    "value": "%ROKT data_confirmationfareType%"
+                },
+                {
+                    "name": "currency",
+                    "value": "USD"
+                }
+            ]
+        },
+        "modules": {
+            "rokt/dist/actions/load-rokt.js": {
+                "name": "load-rokt",
+                "displayName": "Load Rokt Widget"
+            }
+        }
+    },
+    "adobe-target-v2": {
+        "displayName": "Adobe Target v2",
+        "hostedLibFilesBaseUrl": "/swa-resources/scripts/analytics//b52dfd6476cb/21df05686c51/c41a219961ec/hostedLibFiles/EP50011983e65341a3a8b16e83d5ee3065/",
+        "settings": {
+            "targetSettings": {
+                "enabled": true,
+                "timeout": "2000",
+                "version": "2.11.2",
+                "endpoint": "/rest/v1/delivery",
+                "imsOrgId": "65D316D751E563EC0A490D4C@AdobeOrg",
+                "clientCode": "southwestairlines",
+                "secureOnly": false,
+                "serverState": {},
+                "optinEnabled": true,
+                "serverDomain": "soptimize.southwest.com",
+                "urlSizeLimit": 2048,
+                "viewsEnabled": true,
+                "optoutEnabled": false,
+                "bodyHiddenStyle": "body {opacity: 0}",
+                "pageLoadEnabled": true,
+                "analyticsLogging": "server_side",
+                "deviceIdLifetime": 63244800000,
+                "bodyHidingEnabled": true,
+                "decisioningMethod": "server-side",
+                "sessionIdLifetime": 1860000,
+                "visitorApiTimeout": 2000,
+                "authoringScriptUrl": "//cdn.tt.omtrdc.net/cdn/target-vec.js",
+                "overrideMboxEdgeServer": false,
+                "selectorsPollingTimeout": 5000,
+                "defaultContentHiddenStyle": "visibility: hidden;",
+                "defaultContentVisibleStyle": "visibility: visible;",
+                "overrideMboxEdgeServerTimeout": 1860000,
+                "supplementalDataIdParamTimeout": 30
+            }
+        },
+        "modules": {
+            "adobe-target-v2/lib/loadTarget.js": {
+                "name": "load-target",
+                "displayName": "Load Target"
+            },
+            "adobe-target-v2/lib/modules/load-target.js": {},
+            "adobe-target-v2/lib/modules/optin.js": {},
+            "adobe-target-v2/lib/analyticsIntegration.js": {},
+            "adobe-target-v2/lib/modules/libs/at-launch.js": {},
+            "adobe-target-v2/lib/messages.js": {},
+            "adobe-target-v2/lib/modules/params-store.js": {},
+            "adobe-target-v2/lib/targetSettings.js": {},
+            "adobe-target-v2/lib/modules/object-override.js": {},
+            "adobe-target-v2/lib/librarySettings.js": {},
+            "adobe-target-v2/lib/modules/validation.js": {},
+            "adobe-target-v2/lib/modules/event-util.js": {}
+        }
+    },
+    "adobe-analytics": {
+        "displayName": "Adobe Analytics",
+        "hostedLibFilesBaseUrl": "/swa-resources/scripts/analytics//b52dfd6476cb/21df05686c51/c41a219961ec/hostedLibFiles/EPef068a8d6dd34a43866d9a80cc98baab/",
+        "settings": {
+            "orgId": "65D316D751E563EC0A490D4C@AdobeOrg",
+            "customSetup": {},
+            "libraryCode": {
+                "type": "managed",
+                "accounts": {
+                    "staging": [
+                        "%global: analytics report suite (CC)%"
+                    ],
+                    "production": [
+                        "%global: analytics report suite (CC)%"
+                    ],
+                    "development": [
+                        "%global: analytics report suite (CC)%"
+                    ]
+                },
+                "useActivityMap": true,
+                "scopeTrackerGlobally": true
+            },
+            "moduleProperties": {
+                "audienceManager": {
+                    "config": {
+                        "partner": "swa"
+                    }
+                }
+            },
+            "trackerProperties": {
+                "currencyCode": "USD",
+                "trackingServer": "metrics.southwest.com",
+                "trackInlineStats": false,
+                "trackDownloadLinks": true,
+                "trackExternalLinks": true,
+                "linkInternalFilters": [
+                    "southwest.com",
+                    "swacorp.com",
+                    "tel:",
+                    "app:",
+                    "RR Login"
+                ],
+                "linkLeaveQueryString": false,
+                "trackingServerSecure": "smetrics.southwest.com",
+                "linkDownloadFileTypes": [
+                    "doc",
+                    "docx",
+                    "eps",
+                    "jpg",
+                    "png",
+                    "svg",
+                    "xls",
+                    "ppt",
+                    "pptx",
+                    "pdf",
+                    "xlsx",
+                    "tab",
+                    "csv",
+                    "zip",
+                    "txt",
+                    "vsd",
+                    "vxd",
+                    "xml",
+                    "js",
+                    "css",
+                    "rar",
+                    "exe",
+                    "wma",
+                    "mov",
+                    "avi",
+                    "wmv",
+                    "mp3",
+                    "wav",
+                    "m4v"
+                ]
+            }
+        },
+        "modules": {
+            "adobe-analytics/src/lib/actions/sendBeacon.js": {
+                "name": "send-beacon",
+                "displayName": "Send Beacon"
+            },
+            "adobe-analytics/src/lib/actions/setVariables.js": {
+                "name": "set-variables",
+                "displayName": "Set Variables"
+            },
+            "adobe-analytics/src/lib/actions/clearVariables.js": {
+                "name": "clear-variables",
+                "displayName": "Clear Variables"
+            },
+            "adobe-analytics/src/lib/sharedModules/getTracker.js": {
+                "name": "get-tracker",
+                "shared": true
+            },
+            "adobe-analytics/src/lib/sharedModules/augmentTracker.js": {
+                "name": "augment-tracker",
+                "shared": true
+            },
+            "adobe-analytics/src/lib/helpers/getNodeLinkText.js": {},
+            "adobe-analytics/src/lib/helpers/settingsHelper.js": {},
+            "adobe-analytics/src/lib/helpers/augmenters.js": {},
+            "adobe-analytics/src/lib/helpers/applyTrackerVariables.js": {},
+            "adobe-analytics/src/lib/helpers/loadLibrary.js": {},
+            "adobe-analytics/src/lib/helpers/generateVersion.js": {},
+            "adobe-analytics/src/lib/helpers/pollHelper.js": {}
+        }
+    }
+}

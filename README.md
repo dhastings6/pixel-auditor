@@ -1,196 +1,191 @@
-# Adobe Launch Data Element Analyzer
+# Adobe Launch Data Element & Rule Analyzer
 
-A powerful Node.js tool for analyzing Adobe Experience Platform Tags (formerly Adobe Launch) data element usage across properties. This tool uses the Adobe Reactor API to perform comprehensive analysis including direct usage detection, cross-reference analysis, and dependency tracking.
+A comprehensive toolkit for analyzing Adobe Launch (Adobe Experience Platform Tags) implementations, including data element usage analysis, rule auditing, and pixel tracking verification.
 
 ## 🚀 Features
 
-- **Direct Usage Detection**: Finds data elements used in rules and extensions
-- **Cross-Reference Analysis**: Identifies data elements used within other data elements
-- **Multiple Reference Patterns**: Supports both `%dataElementName%` and `_satellite.getVar()` syntax
-- **Comprehensive Reporting**: Detailed JSON output with usage locations and patterns
-- **Dependency Tracking**: Resolves indirect usage through data element dependencies
-- **API Integration**: Uses Adobe Reactor API for real-time data access
+- **Comprehensive Data Element Analysis**: Find used/unused data elements across rules, extensions, and custom code
+- **Property Selection**: Interactive property selection for multi-property organizations  
+- **Custom Code Search**: Deep analysis of custom JavaScript code in rule components and extensions
+- **Rule Analysis**: Detailed rule inspection and component analysis
+- **Pixel Tracking Audits**: Python-based pixel and tracking verification
+- **Cross-Reference Analysis**: Identify data element dependencies and relationships
 
-## 📊 Analysis Results
+## 📁 Project Structure
 
-The tool provides accurate usage statistics by detecting:
-- **Direct Usage**: Data elements referenced in rules and extensions
-- **Indirect Usage**: Data elements referenced by other data elements
-- **Cross-References**: Complete dependency mapping between data elements
-
-### Example Results
 ```
-📊 REACTOR API ANALYSIS RESULTS (WITH CROSS-REFERENCE ANALYSIS):
-
-Total Data Elements: 970
-Used in Rules: 577
-Used in Extensions: 24
-Used Indirectly (via other data elements): 150
-Total Used: 751 (77%)
-Unused: 222 (23%)
-Cross-References Found: 256 data elements referenced by others
+dataFinder/
+├── scripts/                    # All executable scripts
+│   ├── reactorApiChecker.js   # Main Node.js analyzer
+│   ├── validateToken.js       # Adobe API token validator
+│   ├── data_a_audit.py        # Python data layer audit
+│   ├── domain_tracking_audit.py # Domain tracking audit
+│   └── pixel_rules_audit.py   # Pixel rules audit
+├── config/                     # Configuration files
+│   ├── adobe-credentials.json # Adobe API credentials
+│   ├── package.json           # Node.js dependencies
+│   └── requirements.txt       # Python dependencies
+├── outputs/                    # All analysis outputs
+│   ├── analysis_results/      # Main analysis results
+│   ├── audit_results/         # Python audit results
+│   └── rule_details/          # Detailed rule information
+├── docs/                       # Documentation
+│   ├── README.md              # This file
+│   ├── REACTOR_API_COMPARISON.md # API comparison docs
+│   └── SAFETY_VERIFICATION.md # Safety guidelines
+├── samples/                    # Sample data and examples
+│   ├── dataElements.json      # Sample data elements
+│   ├── rules.json             # Sample rules
+│   └── *.json                 # Other sample files
+└── temp/                       # Temporary files
 ```
 
-## 🛠️ Installation
+## 🛠 Setup
 
-1. Clone this repository:
+### Prerequisites
+- Node.js (v14+)
+- Python 3.7+
+- Adobe Developer Console access
+
+### Installation
+
+1. **Clone/Download the project**
+2. **Install Node.js dependencies:**
+   ```bash
+   cd dataFinder
+   npm install
+   ```
+
+3. **Install Python dependencies:**
+   ```bash
+   pip install -r config/requirements.txt
+   ```
+
+4. **Configure Adobe API credentials:**
+   - Copy `config/adobe-credentials.json` and add your credentials:
+   ```json
+   {
+     "apiKey": "YOUR_API_KEY_HERE",
+     "orgId": "YOUR_ORG_ID_HERE", 
+     "accessToken": "YOUR_ACCESS_TOKEN_HERE"
+   }
+   ```
+
+## 📋 Usage
+
+### Main Reactor API Analyzer
+
+The primary tool for comprehensive Adobe Launch analysis:
+
 ```bash
-git clone <repository-url>
-cd adobe-launch-data-element-analyzer
+# Show all available options
+node scripts/reactorApiChecker.js --help
+
+# List all properties in your organization
+node scripts/reactorApiChecker.js --list-properties
+
+# Perform comprehensive analysis (with interactive property selection)
+node scripts/reactorApiChecker.js --analyze
+
+# Analyze a specific property
+node scripts/reactorApiChecker.js --analyze --property "Southwest .com and swabiz"
+
+# Check specific data element usage
+node scripts/reactorApiChecker.js --check "hostname" --property "SWA Getaways UI"
+
+# Quick test of a data element (sample of rules)
+node scripts/reactorApiChecker.js --quick-test "search.packagetype" --property "SWA Getaways UI"
+
+# List all rules in a property
+node scripts/reactorApiChecker.js --list-rules --property "Southwest .com and swabiz"
+
+# Get detailed information about a specific rule
+node scripts/reactorApiChecker.js --rule "RLd02d80e6f5844f19a0d3a3cb15996e2a"
 ```
 
-2. Install dependencies:
+### Python Audit Scripts
+
+Specialized auditing tools for pixel tracking and data layer analysis:
+
 ```bash
-npm install
+# Run data layer audit
+cd scripts && python data_a_audit.py
+
+# Run pixel rules audit  
+cd scripts && python pixel_rules_audit.py
+
+# Run domain tracking audit
+cd scripts && python domain_tracking_audit.py
 ```
 
-3. Set up Adobe API credentials (see Configuration section)
+## 📊 Output Files
 
-## ⚙️ Configuration
+### Analysis Results (`outputs/analysis_results/`)
+- `reactor_api_analysis_results.json` - Complete analysis with usage details
+- `reactor_api_unused_data_elements.txt` - List of unused data elements
+- `southwest_*.json` - Property-specific analysis results
+- `southwest_*.md` - Analysis summaries and reports
 
-### Adobe API Credentials
+### Rule Details (`outputs/rule_details/`)
+- `rule_details_[RULE_ID].json` - Detailed rule component information
 
-Create an `adobe-credentials.json` file in the root directory:
+### Audit Results (`outputs/audit_results/`)
+- `pixel_rules_audit_*.json` - Pixel tracking audit results
+- `data_a_search_results_*.json` - Data layer search results
+- `domain_tracking_audit_*.json` - Domain tracking results
 
-```json
-{
-  "API_KEY": "your_api_key_here",
-  "ORG_ID": "your_org_id_here",
-  "ACCESS_TOKEN": "your_access_token_here"
-}
-```
+## 🔍 Key Features Explained
 
-Or set environment variables:
-```bash
-export ADOBE_API_KEY="your_api_key_here"
-export ADOBE_ORG_ID="your_org_id_here"
-export ADOBE_ACCESS_TOKEN="your_access_token_here"
-```
+### Comprehensive Search Logic
+The analyzer searches for data element usage in:
+- **Rule Components**: Standard settings and custom JavaScript code
+- **Extensions**: Configuration settings and custom code sections
+- **Cross-References**: Data elements that reference other data elements
 
-### Getting Adobe API Credentials
+### Search Patterns
+- `%dataElementName%` - Standard Launch syntax
+- `_satellite.getVar("dataElementName")` - JavaScript API calls
+- Custom code sections: `customSetup.source`, `source`, `code` fields
 
-1. Go to [Adobe Developer Console](https://developer.adobe.com/console)
-2. Create a new project or use existing one
-3. Add the "Experience Platform Launch API" service
-4. Generate OAuth Server-to-Server credentials
-5. Copy the API Key, Organization ID, and generate an access token
-
-## 🔧 Usage
-
-### Complete Analysis
-Analyze all data elements in the "Southwest .com and swabiz" property:
-```bash
-node reactorApiChecker.js --analyze
-```
-
-### Check Specific Data Element
-Check usage of a specific data element:
-```bash
-node reactorApiChecker.js --check "data-element-name"
-```
-
-### Get Rule Details
-Get detailed information about a specific rule:
-```bash
-node reactorApiChecker.js --rule RULE_ID
-```
-
-### List All Rules
-List all rules in the property:
-```bash
-node reactorApiChecker.js --list-rules
-```
-
-### Help
-View all available options:
-```bash
-node reactorApiChecker.js --help
-```
-
-## 📁 Output Files
-
-The tool generates several output files:
-
-- `reactor_api_analysis_results.json` - Complete analysis results with usage details
-- `reactor_api_unused_data_elements.txt` - Simple list of unused data element names
-- `rule_details_[RULE_ID].json` - Detailed rule information (when using --rule)
-- `southwest_rules_list.json` - List of all rules (when using --list-rules)
-
-## 🔍 Analysis Types
-
-### 1. Direct Usage Detection
-Finds data elements directly referenced in:
-- Rule components (events, conditions, actions)
-- Extension settings
-- Custom code sections
-
-### 2. Cross-Reference Analysis
-Identifies data elements used within other data elements by analyzing:
-- Data element source code
-- JavaScript variable references
-- Adobe Launch API calls
-
-### 3. Dependency Resolution
-Resolves indirect usage chains:
-- Data Element A → Data Element B → Rule/Extension
-- Multi-level dependency tracking
-- Circular reference detection
-
-## 🎯 Search Patterns
-
-The tool searches for multiple reference patterns:
-
-1. **Standard Syntax**: `%dataElementName%`
-2. **JavaScript API (double quotes)**: `_satellite.getVar("dataElementName")`
-3. **JavaScript API (single quotes)**: `_satellite.getVar('dataElementName')`
-
-## 📈 Accuracy Improvements
-
-This tool has undergone significant accuracy improvements:
-
-| Version | Direct Usage | Indirect Usage | Total Used | Unused % |
-|---------|-------------|----------------|------------|----------|
-| Initial | 392 | 0 | 392 (40%) | 60% |
-| Bug Fixed | 577 | 0 | 577 (59%) | 41% |
-| Cross-Reference | 577 | 150 | 751 (77%) | 23% |
+### Property Selection
+- Interactive selection from all available properties
+- Direct property specification via `--property` flag
+- Automatic property discovery and listing
 
 ## 🚨 Important Notes
 
-- **Read-Only**: This tool only reads data from Adobe Launch - it never modifies your configuration
-- **API Limits**: Respects Adobe API rate limits with built-in delays
-- **Property Specific**: Currently configured for "Southwest .com and swabiz" property
-- **Credentials**: Keep your `adobe-credentials.json` file secure and never commit it to version control
+### Data Element Usage Detection
+The analyzer now correctly identifies data elements used in:
+- ✅ Rule component custom JavaScript code
+- ✅ Extension custom code sections (e.g., Adobe Analytics custom setup)
+- ✅ Cross-references between data elements
+- ✅ All standard Launch configuration fields
 
-## 🛡️ Security
+### API Rate Limiting
+- The tool includes built-in delays to respect Adobe API limits
+- Large properties may take several minutes to analyze completely
+- Use `--quick-test` for faster validation of specific elements
 
-- Add `adobe-credentials.json` to `.gitignore`
-- Use environment variables in production
-- Regularly rotate access tokens
-- Follow Adobe's API security best practices
+### Credentials Security
+- Never commit `adobe-credentials.json` to version control
+- Access tokens expire every 24 hours and need refreshing
+- Use environment variables for CI/CD environments
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+1. Follow the established project structure
+2. Place scripts in `scripts/`
+3. Put outputs in appropriate `outputs/` subdirectories  
+4. Update documentation for new features
+5. Test with multiple properties before committing
 
-## 📝 License
+## 📚 Additional Documentation
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+- `docs/REACTOR_API_COMPARISON.md` - API comparison and methodology
+- `docs/SAFETY_VERIFICATION.md` - Safety guidelines and best practices
+- `docs/python_audit_readme.md` - Python audit tools documentation
 
-## 🆘 Support
+---
 
-If you encounter issues:
-
-1. Check your Adobe API credentials
-2. Verify property access permissions
-3. Review the console output for error messages
-4. Check Adobe Developer Console for API status
-
-## 🎉 Acknowledgments
-
-- Built for Adobe Experience Platform Tags analysis
-- Uses Adobe Reactor API for data access
-- Inspired by the need for accurate data element usage tracking# adobe-launch-data-element-analyzer
+**Last Updated**: January 2025
+**Version**: 2.0 - Organized Structure with Enhanced Search Logic

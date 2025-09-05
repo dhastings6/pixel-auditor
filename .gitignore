@@ -1,29 +1,40 @@
-# Adobe API Credentials - NEVER commit these!
-adobe-credentials.json
+# Adobe API Credentials - NEVER COMMIT THESE
+config/adobe-credentials.json
+config/adobe-api-credentials.json
+adobe-credentials*.json
 
-# Node modules
+# Node.js dependencies
 node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Environment variables
+# Python cache and dependencies
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.venv
 
-# Output files (these can be large and are generated)
-reactor_api_analysis_results.json
-reactor_api_unused_data_elements.txt
-rule_details_*.json
-southwest_rules_list.json
+# Analysis output files (optional - you may want to keep some examples)
+outputs/analysis_results/*.json
+outputs/analysis_results/*.txt
+outputs/rule_details/*.json
+outputs/audit_results/*.json
 
-# Large data files
-dataElements.json
-rules.json
-extensions.json
+# Keep example/template files
+!outputs/analysis_results/.gitkeep
+!outputs/rule_details/.gitkeep
+!outputs/audit_results/.gitkeep
+
+# Temporary files
+temp/
+*.tmp
+*.log
 
 # OS generated files
 .DS_Store
@@ -34,17 +45,13 @@ extensions.json
 ehthumbs.db
 Thumbs.db
 
-# Editor files
+# IDE files
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
 
-# Logs
-logs
-*.log
-
-# Temporary files
-tmp/
-temp/
+# Backup files
+*.bak
+*.backup

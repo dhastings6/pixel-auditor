@@ -1,0 +1,99 @@
+{
+    "id": "RLffef5cb3d88447eca091f7988ef3b23b",
+    "name": " pixels corporate-enrollment-index [75]",
+    "events": [
+        {
+            "modulePath": "core/src/lib/events/customEvent.js",
+            "settings": {
+                "type": "pageLoaded",
+                "elementSelector": "body",
+                "bubbleFireIfParent": true,
+                "bubbleFireIfChildFired": true
+            },
+            "ruleOrder": 75
+        }
+    ],
+    "conditions": [
+        {
+            "modulePath": "core/src/lib/conditions/valueComparison.js",
+            "settings": {
+                "comparison": {
+                    "operator": "equals"
+                },
+                "leftOperand": "%global: pageLoaded (DL)%",
+                "rightOperand": "corporate-enrollment-index"
+            },
+            "timeout": 2000
+        },
+        {
+            "modulePath": "core/src/lib/conditions/cookie.js",
+            "settings": {
+                "name": "ID",
+                "cookieValues": [
+                    {
+                        "value": "OPT_OUT"
+                    }
+                ]
+            },
+            "negate": true,
+            "timeout": 2000
+        },
+        {
+            "modulePath": "core/src/lib/conditions/variable.js",
+            "settings": {
+                "name": "OnetrustActiveGroups",
+                "variableValues": [
+                    {
+                        "value": ",C0004,",
+                        "valueIsRegex": true
+                    }
+                ]
+            },
+            "timeout": 2000
+        }
+    ],
+    "actions": [
+        {
+            "modulePath": "core/src/lib/actions/customCode.js",
+            "settings": {
+                "source": "/swa-resources/scripts/analytics/b52dfd6476cb/21df05686c51/c41a219961ec/RCd4652ef5c0ec453f9acee91b0452cbb0-source.min.js",
+                "language": "javascript",
+                "isExternal": true
+            }
+        },
+        {
+            "modulePath": "core/src/lib/actions/customCode.js",
+            "settings": {
+                "source": "/swa-resources/scripts/analytics/b52dfd6476cb/21df05686c51/c41a219961ec/RC6ab67a866ca64e5c8398228675359de9-source.min.js",
+                "language": "html",
+                "isExternal": true
+            }
+        },
+        {
+            "modulePath": "core/src/lib/actions/customCode.js",
+            "settings": {
+                "source": "/swa-resources/scripts/analytics/b52dfd6476cb/21df05686c51/c41a219961ec/RCba83868ed87f4d67b587100e62f4eb4a-source.min.js",
+                "language": "html",
+                "isExternal": true
+            }
+        },
+        {
+            "modulePath": "core/src/lib/actions/customCode.js",
+            "settings": {
+                "source": "/swa-resources/scripts/analytics/b52dfd6476cb/21df05686c51/c41a219961ec/RCccacea86ed71466cbcdc907e131f0695-source.min.js",
+                "language": "html",
+                "isExternal": true
+            }
+        },
+        {
+            "modulePath": "core/src/lib/actions/customCode.js",
+            "settings": {
+                "source": "/swa-resources/scripts/analytics/b52dfd6476cb/21df05686c51/c41a219961ec/RC665fbd6939ec48f892d8d8d5d0a11e34-source.min.js",
+                "language": "html",
+                "isExternal": true
+            },
+            "timeout": 2000,
+            "delayNext": true
+        }
+    ]
+}

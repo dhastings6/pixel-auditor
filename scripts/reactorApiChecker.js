@@ -26,12 +26,12 @@ class ReactorApiChecker {
         // Try to load from config file if env vars not found
         if (!this.apiKey || !this.orgId || !this.accessToken) {
             try {
-                const config = JSON.parse(fs.readFileSync('adobe-credentials.json', 'utf8'));
+                const config = JSON.parse(fs.readFileSync('../config/adobe-credentials.json', 'utf8'));
                 this.apiKey = this.apiKey || config.apiKey;
                 this.orgId = this.orgId || config.orgId;
                 this.accessToken = this.accessToken || config.accessToken;
             } catch (error) {
-                console.log('⚠️  No credentials found in environment or adobe-credentials.json');
+                console.log('⚠️  No credentials found in environment or config/adobe-credentials.json');
             }
         }
     }
@@ -42,7 +42,7 @@ class ReactorApiChecker {
     async makeApiRequest(endpoint) {
         return new Promise((resolve, reject) => {
             if (!this.apiKey || !this.orgId || !this.accessToken) {
-                reject(new Error('Missing Adobe API credentials. Please set environment variables or create adobe-credentials.json'));
+                reject(new Error('Missing Adobe API credentials. Please set environment variables or create config/adobe-credentials.json'));
                 return;
             }
             
@@ -232,16 +232,46 @@ class ReactorApiChecker {
                     return;
                 }
                 
+                // Convert settings to string for initial search
                 const componentStr = JSON.stringify(settings);
+                let matchedPattern = searchPatterns.find(pattern => componentStr.includes(pattern));
+                let foundLocation = 'settings';
                 
-                // Check for any of the search patterns
-                const matchedPattern = searchPatterns.find(pattern => componentStr.includes(pattern));
+                // If not found in the basic settings, try to parse and check customSetup
+                if (!matchedPattern) {
+                    try {
+                        const parsedSettings = typeof settings === 'string' ? JSON.parse(settings) : settings;
+                        
+                        // Check in customSetup.source if it exists
+                        if (parsedSettings.customSetup && parsedSettings.customSetup.source) {
+                            const customCode = parsedSettings.customSetup.source;
+                            matchedPattern = searchPatterns.find(pattern => customCode.includes(pattern));
+                            if (matchedPattern) {
+                                foundLocation = 'customSetup.source';
+                            }
+                        }
+                        
+                        // Also check other potential locations in parsed settings
+                        if (!matchedPattern) {
+                            const parsedStr = JSON.stringify(parsedSettings);
+                            matchedPattern = searchPatterns.find(pattern => parsedStr.includes(pattern));
+                            if (matchedPattern) {
+                                foundLocation = 'parsed_settings';
+                            }
+                        }
+                    } catch (parseError) {
+                        // If parsing fails, we already checked the raw string above
+                    }
+                }
+                
+                // If found, add to results
                 if (matchedPattern) {
                     foundIn.push({
                         componentId: component.id,
                         componentType: component.attributes.delegate_descriptor_id,
                         ruleId: component.relationships?.rule?.data?.id || 'unknown',
                         matchedPattern: matchedPattern,
+                        foundLocation: foundLocation,
                         settings: settings
                     });
                 }
@@ -266,15 +296,71 @@ class ReactorApiChecker {
         
         extensions.forEach(extension => {
             try {
-                const extensionStr = JSON.stringify(extension.attributes.settings);
+                const settings = extension.attributes.settings;
+                if (!settings) {
+                    return;
+                }
                 
-                // Check for any of the search patterns
-                const matchedPattern = searchPatterns.find(pattern => extensionStr.includes(pattern));
+                // Convert settings to string for initial search
+                const extensionStr = JSON.stringify(settings);
+                let matchedPattern = searchPatterns.find(pattern => extensionStr.includes(pattern));
+                let foundLocation = 'settings';
+                
+                // If not found in the basic settings, try to parse and check custom code sections
+                if (!matchedPattern) {
+                    try {
+                        const parsedSettings = typeof settings === 'string' ? JSON.parse(settings) : settings;
+                        
+                        // Check in customSetup.source if it exists (similar to rule components)
+                        if (parsedSettings.customSetup && parsedSettings.customSetup.source) {
+                            const customCode = parsedSettings.customSetup.source;
+                            matchedPattern = searchPatterns.find(pattern => customCode.includes(pattern));
+                            if (matchedPattern) {
+                                foundLocation = 'customSetup.source';
+                            }
+                        }
+                        
+                        // Check for other common custom code locations in extensions
+                        if (!matchedPattern) {
+                            // Check for 'source' field directly (common in custom code extensions)
+                            if (parsedSettings.source) {
+                                const sourceCode = parsedSettings.source;
+                                matchedPattern = searchPatterns.find(pattern => sourceCode.includes(pattern));
+                                if (matchedPattern) {
+                                    foundLocation = 'source';
+                                }
+                            }
+                        }
+                        
+                        // Check for 'code' field (another common location)
+                        if (!matchedPattern && parsedSettings.code) {
+                            const codeContent = parsedSettings.code;
+                            matchedPattern = searchPatterns.find(pattern => codeContent.includes(pattern));
+                            if (matchedPattern) {
+                                foundLocation = 'code';
+                            }
+                        }
+                        
+                        // Also check other potential locations in parsed settings
+                        if (!matchedPattern) {
+                            const parsedStr = JSON.stringify(parsedSettings);
+                            matchedPattern = searchPatterns.find(pattern => parsedStr.includes(pattern));
+                            if (matchedPattern) {
+                                foundLocation = 'parsed_settings';
+                            }
+                        }
+                    } catch (parseError) {
+                        // If parsing fails, we already checked the raw string above
+                    }
+                }
+                
+                // If found, add to results
                 if (matchedPattern) {
                     foundIn.push({
                         extensionId: extension.id,
                         extensionName: extension.attributes.display_name,
                         matchedPattern: matchedPattern,
+                        foundLocation: foundLocation,
                         settings: extension.attributes.settings
                     });
                 }
@@ -307,8 +393,18 @@ class ReactorApiChecker {
                 if (typeof settings === 'string') {
                     const parsedSettings = JSON.parse(settings);
                     sourceCode = parsedSettings.source || parsedSettings.path || '';
+                    
+                    // Also check customSetup.source for custom code
+                    if (!sourceCode && parsedSettings.customSetup && parsedSettings.customSetup.source) {
+                        sourceCode = parsedSettings.customSetup.source;
+                    }
                 } else if (typeof settings === 'object') {
                     sourceCode = settings.source || settings.path || '';
+                    
+                    // Also check customSetup.source for custom code
+                    if (!sourceCode && settings.customSetup && settings.customSetup.source) {
+                        sourceCode = settings.customSetup.source;
+                    }
                 }
                 
                 if (!sourceCode) return;
@@ -385,9 +481,45 @@ class ReactorApiChecker {
     }
     
     /**
+     * Select a property interactively from available properties
+     */
+    async selectProperty(properties) {
+        const readline = require('readline');
+        const rl = readline.createInterface({
+            input: process.stdin,
+            output: process.stdout
+        });
+
+        return new Promise((resolve) => {
+            console.log(`📋 Available properties:`);
+            properties.forEach((p, index) => {
+                console.log(`   ${index + 1}. ${p.attributes.name} (${p.id})`);
+            });
+            console.log(`   0. Exit\n`);
+
+            rl.question('Select a property by number: ', (answer) => {
+                const selection = parseInt(answer);
+                rl.close();
+
+                if (selection === 0) {
+                    console.log('👋 Exiting...');
+                    resolve(null);
+                } else if (selection >= 1 && selection <= properties.length) {
+                    const selectedProperty = properties[selection - 1];
+                    console.log(`✅ Selected: ${selectedProperty.attributes.name}\n`);
+                    resolve(selectedProperty);
+                } else {
+                    console.log('❌ Invalid selection. Please try again.');
+                    resolve(null);
+                }
+            });
+        });
+    }
+
+    /**
      * Comprehensive analysis using Reactor API
      */
-    async performComprehensiveAnalysis() {
+    async performComprehensiveAnalysis(propertyName = null) {
         try {
             console.log('🚀 STARTING REACTOR API COMPREHENSIVE ANALYSIS\n');
             
@@ -412,17 +544,25 @@ class ReactorApiChecker {
                 return;
             }
             
-            // Find the specific property we want to analyze
-            const targetPropertyName = "Southwest .com and swabiz";
-            let property = properties.find(p => p.attributes.name === targetPropertyName);
+            let property;
             
-            if (!property) {
-                console.log(`❌ Property "${targetPropertyName}" not found.`);
-                console.log(`📋 Available properties:`);
-                properties.forEach((p, index) => {
-                    console.log(`   ${index + 1}. ${p.attributes.name} (${p.id})`);
-                });
-                return;
+            if (propertyName) {
+                // Find the specific property by name
+                property = properties.find(p => p.attributes.name === propertyName);
+                if (!property) {
+                    console.log(`❌ Property "${propertyName}" not found.`);
+                    console.log(`📋 Available properties:`);
+                    properties.forEach((p, index) => {
+                        console.log(`   ${index + 1}. ${p.attributes.name} (${p.id})`);
+                    });
+                    return;
+                }
+            } else {
+                // Let user select from available properties
+                property = await this.selectProperty(properties);
+                if (!property) {
+                    return;
+                }
             }
             
             console.log(`📋 Analyzing property: ${property.attributes.name} (${property.id})\n`);
@@ -570,15 +710,15 @@ class ReactorApiChecker {
             console.log(`Cross-References Found: ${results.crossReferences.totalCrossReferences} data elements referenced by others\n`);
             
             // Save detailed results
-            fs.writeFileSync('reactor_api_analysis_results.json', JSON.stringify(results, null, 2));
+            fs.writeFileSync('../outputs/analysis_results/reactor_api_analysis_results.json', JSON.stringify(results, null, 2));
             
             // Save unused list
             const unusedNames = results.unused.map(item => item.name);
-            fs.writeFileSync('reactor_api_unused_data_elements.txt', unusedNames.join('\n'));
+            fs.writeFileSync('../outputs/analysis_results/reactor_api_unused_data_elements.txt', unusedNames.join('\n'));
             
             console.log('✅ Results saved:');
-            console.log('   📄 reactor_api_analysis_results.json - Detailed analysis');
-            console.log('   📄 reactor_api_unused_data_elements.txt - Unused data elements list');
+            console.log('   📄 outputs/analysis_results/reactor_api_analysis_results.json - Detailed analysis');
+            console.log('   📄 outputs/analysis_results/reactor_api_unused_data_elements.txt - Unused data elements list');
             
             return results;
             
@@ -587,7 +727,7 @@ class ReactorApiChecker {
             
             if (error.message.includes('credentials')) {
                 console.log('\n💡 To set up credentials:');
-                console.log('1. Create adobe-credentials.json with your API credentials');
+                console.log('1. Create config/adobe-credentials.json with your API credentials');
                 console.log('2. Or set environment variables: ADOBE_API_KEY, ADOBE_ORG_ID, ADOBE_ACCESS_TOKEN');
                 console.log('3. Get credentials from: https://developer.adobe.com/console');
             }
@@ -595,9 +735,91 @@ class ReactorApiChecker {
     }
     
     /**
+     * Quick test of data element search in a small sample of rules
+     */
+    async quickTestDataElement(dataElementName, propertyName = null, maxRules = 10) {
+        try {
+            console.log(`🔍 QUICK TEST FOR DATA ELEMENT: "${dataElementName}"\n`);
+            
+            const companies = await this.getCompanies();
+            if (companies.length === 0) {
+                console.log('❌ No companies found.');
+                return;
+            }
+            
+            const company = companies[0];
+            const properties = await this.getProperties(company.id);
+            if (properties.length === 0) {
+                console.log('❌ No properties found.');
+                return;
+            }
+            
+            let property;
+            if (propertyName) {
+                property = properties.find(p => p.attributes.name === propertyName);
+                if (!property) {
+                    console.log(`❌ Property "${propertyName}" not found.`);
+                    return;
+                }
+            } else {
+                property = await this.selectProperty(properties);
+                if (!property) {
+                    return;
+                }
+            }
+            
+            console.log(`🏢 Company: ${company.attributes.name}`);
+            console.log(`📋 Property: ${property.attributes.name}\n`);
+            
+            // Get just a few rules for testing
+            console.log(`📜 Fetching first ${maxRules} rules for testing...`);
+            const response = await this.makeApiRequest(`/properties/${property.id}/rules?page[size]=${maxRules}`);
+            const rules = response.data || [];
+            
+            console.log(`✅ Testing with ${rules.length} rules\n`);
+            
+            // Get rule components for these rules
+            const allRuleComponents = [];
+            for (const rule of rules) {
+                console.log(`   Checking rule: ${rule.attributes.name}`);
+                const components = await this.getRuleComponents(rule.id);
+                if (components && Array.isArray(components)) {
+                    allRuleComponents.push(...components);
+                }
+                await new Promise(resolve => setTimeout(resolve, 50));
+            }
+            
+            console.log(`📊 Testing ${allRuleComponents.length} rule components\n`);
+            
+            // Check usage
+            const ruleUsage = this.checkDataElementInRuleComponents(dataElementName, allRuleComponents);
+            
+            console.log(`📊 QUICK TEST RESULTS FOR "${dataElementName}":`);
+            console.log(`   Found in ${ruleUsage.length} rule components`);
+            console.log(`   Status: ${ruleUsage.length > 0 ? '✅ FOUND' : '❌ NOT FOUND IN SAMPLE'}`);
+            
+            if (ruleUsage.length > 0) {
+                console.log('\n📜 Rule Component Usage Details:');
+                ruleUsage.forEach((usage, index) => {
+                    console.log(`   ${index + 1}. Component: ${usage.componentType}`);
+                    console.log(`      Rule ID: ${usage.ruleId}`);
+                    console.log(`      Found in: ${usage.foundLocation}`);
+                    console.log(`      Pattern: ${usage.matchedPattern}`);
+                    console.log('');
+                });
+            } else {
+                console.log(`\n💡 Not found in sample of ${maxRules} rules. Run full analysis to check all rules.`);
+            }
+            
+        } catch (error) {
+            console.error('❌ Quick test failed:', error.message);
+        }
+    }
+
+    /**
      * Check a specific data element across all sources
      */
-    async checkSpecificDataElement(dataElementName) {
+    async checkSpecificDataElement(dataElementName, propertyName = null) {
         try {
             console.log(`🔍 CHECKING DATA ELEMENT: "${dataElementName}"\n`);
             
@@ -614,13 +836,25 @@ class ReactorApiChecker {
                 return;
             }
             
-            // Find the specific property we want to analyze
-            const targetPropertyName = "Southwest .com and swabiz";
-            let property = properties.find(p => p.attributes.name === targetPropertyName);
+            let property;
             
-            if (!property) {
-                console.log(`❌ Property "${targetPropertyName}" not found.`);
-                return;
+            if (propertyName) {
+                // Find the specific property by name
+                property = properties.find(p => p.attributes.name === propertyName);
+                if (!property) {
+                    console.log(`❌ Property "${propertyName}" not found.`);
+                    console.log(`📋 Available properties:`);
+                    properties.forEach((p, index) => {
+                        console.log(`   ${index + 1}. ${p.attributes.name} (${p.id})`);
+                    });
+                    return;
+                }
+            } else {
+                // Let user select from available properties
+                property = await this.selectProperty(properties);
+                if (!property) {
+                    return;
+                }
             }
             
             console.log(`🏢 Company: ${company.attributes.name}`);
@@ -652,6 +886,8 @@ class ReactorApiChecker {
                 console.log('\n📜 Rule Component Usage:');
                 ruleUsage.forEach((usage, index) => {
                     console.log(`   ${index + 1}. Component: ${usage.componentType} (Rule: ${usage.ruleId})`);
+                    console.log(`      Found in: ${usage.foundLocation}`);
+                    console.log(`      Pattern: ${usage.matchedPattern}`);
                 });
             }
             
@@ -659,6 +895,8 @@ class ReactorApiChecker {
                 console.log('\n🔌 Extension Usage:');
                 extensionUsage.forEach((usage, index) => {
                     console.log(`   ${index + 1}. Extension: ${usage.extensionName}`);
+                    console.log(`      Found in: ${usage.foundLocation}`);
+                    console.log(`      Pattern: ${usage.matchedPattern}`);
                 });
             }
             
@@ -773,10 +1011,10 @@ class ReactorApiChecker {
                 dataElementReferences: dataElementMatches ? [...new Set(dataElementMatches)] : []
             };
 
-            const fileName = `rule_details_${ruleId}.json`;
+            const fileName = `../outputs/rule_details/rule_details_${ruleId}.json`;
             const fs = require('fs');
             fs.writeFileSync(fileName, JSON.stringify(ruleDetails, null, 2));
-            console.log(`\n✅ Detailed rule information saved to: ${fileName}`);
+            console.log(`\n✅ Detailed rule information saved to: outputs/rule_details/rule_details_${ruleId}.json`);
 
         } catch (error) {
             console.error('❌ Failed to get rule details:', error.message);
@@ -784,9 +1022,9 @@ class ReactorApiChecker {
     }
 
     /**
-     * List all rules in the Southwest .com and swabiz property
+     * List all rules in a selected property
      */
-    async listAllRules() {
+    async listAllRules(propertyName = null) {
         try {
             console.log(`\n📋 LISTING ALL RULES\n`);
 
@@ -795,12 +1033,25 @@ class ReactorApiChecker {
             const company = companies[0];
             const properties = await this.getProperties(company.id);
             
-            const targetPropertyName = "Southwest .com and swabiz";
-            let property = properties.find(p => p.attributes.name === targetPropertyName);
+            let property;
             
-            if (!property) {
-                console.log(`❌ Property "${targetPropertyName}" not found.`);
-                return;
+            if (propertyName) {
+                // Find the specific property by name
+                property = properties.find(p => p.attributes.name === propertyName);
+                if (!property) {
+                    console.log(`❌ Property "${propertyName}" not found.`);
+                    console.log(`📋 Available properties:`);
+                    properties.forEach((p, index) => {
+                        console.log(`   ${index + 1}. ${p.attributes.name} (${p.id})`);
+                    });
+                    return;
+                }
+            } else {
+                // Let user select from available properties
+                property = await this.selectProperty(properties);
+                if (!property) {
+                    return;
+                }
             }
 
             console.log(`🏢 Company: ${company.attributes.name}`);
@@ -860,15 +1111,59 @@ class ReactorApiChecker {
                 }))
             };
 
-            const fileName = 'southwest_rules_list.json';
+            const fileName = '../outputs/analysis_results/southwest_rules_list.json';
             const fs = require('fs');
             fs.writeFileSync(fileName, JSON.stringify(rulesData, null, 2));
-            console.log(`\n✅ Rules list saved to: ${fileName}`);
+            console.log(`\n✅ Rules list saved to: outputs/analysis_results/southwest_rules_list.json`);
             console.log(`\nTo get details about a specific rule, use:`);
             console.log(`   node reactorApiChecker.js --rule "RULE_ID"`);
 
         } catch (error) {
             console.error('❌ Failed to list rules:', error.message);
+        }
+    }
+
+    /**
+     * List all available properties for selection
+     */
+    async listProperties() {
+        try {
+            console.log(`\n📋 LISTING ALL PROPERTIES\n`);
+
+            const companies = await this.getCompanies();
+            if (companies.length === 0) {
+                console.log('❌ No companies found.');
+                return;
+            }
+
+            const company = companies[0];
+            console.log(`🏢 Company: ${company.attributes.name} (${company.id})\n`);
+
+            const properties = await this.getProperties(company.id);
+            
+            console.log(`📊 PROPERTIES SUMMARY:`);
+            console.log(`   Total Properties: ${properties.length}\n`);
+
+            console.log(`📋 ALL PROPERTIES:`);
+            console.log(`${'#'.padStart(4)} | ${'ID'.padEnd(35)} | ${'Name'.padEnd(60)} | ${'Platform'.padEnd(15)} | ${'Status'.padEnd(12)}`);
+            console.log(`${'-'.repeat(4)} | ${'-'.repeat(35)} | ${'-'.repeat(60)} | ${'-'.repeat(15)} | ${'-'.repeat(12)}`);
+
+            properties.forEach((property, index) => {
+                const status = property.attributes.status || 'Unknown';
+                const platform = property.attributes.platform || 'web';
+                const truncatedName = property.attributes.name.length > 60 ? 
+                                    property.attributes.name.substring(0, 57) + '...' : 
+                                    property.attributes.name;
+
+                console.log(`${String(index + 1).padStart(4)} | ${property.id} | ${truncatedName.padEnd(60)} | ${platform.padEnd(15)} | ${status.padEnd(12)}`);
+            });
+
+            console.log(`\n💡 Use these property names with other commands:`);
+            console.log(`   node reactorApiChecker.js --analyze --property "Property Name"`);
+            console.log(`   node reactorApiChecker.js --list-rules --property "Property Name"`);
+
+        } catch (error) {
+            console.error('❌ Failed to list properties:', error.message);
         }
     }
 }
@@ -882,9 +1177,9 @@ function createCredentialsTemplate() {
         "note": "Get these from Adobe Developer Console: https://developer.adobe.com/console"
     };
     
-    fs.writeFileSync('adobe-credentials-template.json', JSON.stringify(template, null, 2));
-    console.log('📄 Created adobe-credentials-template.json');
-    console.log('   Please copy this to adobe-credentials.json and add your actual credentials');
+    fs.writeFileSync('../config/adobe-credentials-template.json', JSON.stringify(template, null, 2));
+    console.log('📄 Created config/adobe-credentials-template.json');
+    console.log('   Please copy this to config/adobe-credentials.json and add your actual credentials');
 }
 
 // Command line interface
@@ -901,13 +1196,18 @@ Usage: node reactorApiChecker.js [options]
 Options:
   --analyze                 Perform comprehensive analysis of all data elements
   --check <element>         Check specific data element usage
+  --quick-test <element>    Quick test data element in sample of rules
+  --list-properties        List all available properties
+  --list-rules             List all rules in a property
+  --rule <ruleId>          Get detailed information about a specific rule
+  --property <name>        Specify property name (optional, will prompt if not provided)
   --setup-credentials      Create credentials template file
   --help, -h               Show this help message
 
 Setup:
   1. Get API credentials from Adobe Developer Console
-  2. Set environment variables OR create adobe-credentials.json
-  3. Run analysis
+  2. Set environment variables OR create config/adobe-credentials.json
+  3. Run analysis from project root directory
 
 Environment Variables:
   ADOBE_API_KEY            Your API key (Client ID)
@@ -915,11 +1215,14 @@ Environment Variables:
   ADOBE_ACCESS_TOKEN      Your access token (expires every 24h)
 
 Examples:
-  node reactorApiChecker.js --setup-credentials
-  node reactorApiChecker.js --analyze
-  node reactorApiChecker.js --check "global: pageLoaded (DL)"
-  node reactorApiChecker.js --list-rules
-  node reactorApiChecker.js --rule "RLd02d80e6f5844f19a0d3a3cb15996e2a"
+  node scripts/reactorApiChecker.js --setup-credentials
+  node scripts/reactorApiChecker.js --list-properties
+  node scripts/reactorApiChecker.js --analyze
+  node scripts/reactorApiChecker.js --analyze --property "Southwest .com and swabiz"
+  node scripts/reactorApiChecker.js --check "hostname" --property "SWA Getaways UI"
+  node scripts/reactorApiChecker.js --quick-test "search.packagetype" --property "SWA Getaways UI"
+  node scripts/reactorApiChecker.js --list-rules --property "Southwest .com and swabiz"
+  node scripts/reactorApiChecker.js --rule "RLd02d80e6f5844f19a0d3a3cb15996e2a"
         `);
         process.exit(0);
     }
@@ -929,7 +1232,13 @@ Examples:
         process.exit(0);
     }
     
-    if (args.includes('--check')) {
+    // Get property name if provided
+    const propertyName = args.includes('--property') ? 
+        args[args.indexOf('--property') + 1] : null;
+    
+    if (args.includes('--list-properties')) {
+        checker.listProperties();
+    } else if (args.includes('--check')) {
         const checkIndex = args.indexOf('--check');
         const elementName = args[checkIndex + 1];
         if (!elementName) {
@@ -937,7 +1246,16 @@ Examples:
             process.exit(1);
         }
         
-        checker.checkSpecificDataElement(elementName);
+        checker.checkSpecificDataElement(elementName, propertyName);
+    } else if (args.includes('--quick-test')) {
+        const testIndex = args.indexOf('--quick-test');
+        const elementName = args[testIndex + 1];
+        if (!elementName) {
+            console.error('❌ Please provide a data element name to test');
+            process.exit(1);
+        }
+        
+        checker.quickTestDataElement(elementName, propertyName);
     } else if (args.includes('--rule')) {
         const ruleIndex = args.indexOf('--rule');
         const ruleId = args[ruleIndex + 1];
@@ -948,12 +1266,13 @@ Examples:
         
         checker.getRuleDetails(ruleId);
     } else if (args.includes('--list-rules')) {
-        checker.listAllRules();
+        checker.listAllRules(propertyName);
     } else if (args.includes('--analyze')) {
-        checker.performComprehensiveAnalysis();
+        checker.performComprehensiveAnalysis(propertyName);
     } else {
         console.log('Use --help for usage information');
         console.log('Quick setup: node reactorApiChecker.js --setup-credentials');
+        console.log('List properties: node reactorApiChecker.js --list-properties');
     }
 }
 
