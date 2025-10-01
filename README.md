@@ -1,191 +1,208 @@
-# Adobe Launch Data Element & Rule Analyzer
+# Pixel Auditor
 
-A comprehensive toolkit for analyzing Adobe Launch (Adobe Experience Platform Tags) implementations, including data element usage analysis, rule auditing, and pixel tracking verification.
+A comprehensive Adobe Launch auditing toolkit for tracking pixel compliance, data element analysis, and domain tracking across Adobe Launch properties.
+
+## 🎯 Overview
+
+Pixel Auditor is a powerful Python-based toolkit designed to audit Adobe Launch properties for:
+- **Tracking Pixel Compliance**: Ensures tracking pixels have proper privacy conditions
+- **Data Element Analysis**: Identifies unused or problematic data elements
+- **Domain Tracking**: Detects tracking domains across rules, data elements, and extensions
+- **Privacy Compliance**: Validates OnetrustActiveGroups and Cookie conditions
 
 ## 🚀 Features
 
-- **Comprehensive Data Element Analysis**: Find used/unused data elements across rules, extensions, and custom code
-- **Property Selection**: Interactive property selection for multi-property organizations  
-- **Custom Code Search**: Deep analysis of custom JavaScript code in rule components and extensions
-- **Rule Analysis**: Detailed rule inspection and component analysis
-- **Pixel Tracking Audits**: Python-based pixel and tracking verification
-- **Cross-Reference Analysis**: Identify data element dependencies and relationships
+### 1. Pixel Rules Audit (`pixel_rules_audit.py`)
+- **Domain-based Detection**: Scans 134+ known tracking domains
+- **Privacy Compliance**: Checks for required privacy conditions:
+  - OnetrustActiveGroups condition with value `,C0004,`
+  - Cookie condition for 'ID' with value 'OPT_OUT'
+- **Comprehensive Reporting**: Detailed compliance reports with rule-by-rule analysis
 
-## 📁 Project Structure
+### 2. Data Element Audit (`data_a_audit.py`)
+- **Usage Analysis**: Identifies unused data elements across properties
+- **Reference Tracking**: Finds all references to specific data elements
+- **Custom Setup Analysis**: Line-by-line JavaScript code analysis
+- **Southwest Airlines Focus**: Specialized analysis for Southwest properties
 
-```
-dataFinder/
-├── scripts/                    # All executable scripts
-│   ├── reactorApiChecker.js   # Main Node.js analyzer
-│   ├── validateToken.js       # Adobe API token validator
-│   ├── data_a_audit.py        # Python data layer audit
-│   ├── domain_tracking_audit.py # Domain tracking audit
-│   └── pixel_rules_audit.py   # Pixel rules audit
-├── config/                     # Configuration files
-│   ├── adobe-credentials.json # Adobe API credentials
-│   ├── package.json           # Node.js dependencies
-│   └── requirements.txt       # Python dependencies
-├── outputs/                    # All analysis outputs
-│   ├── analysis_results/      # Main analysis results
-│   ├── audit_results/         # Python audit results
-│   └── rule_details/          # Detailed rule information
-├── docs/                       # Documentation
-│   ├── README.md              # This file
-│   ├── REACTOR_API_COMPARISON.md # API comparison docs
-│   └── SAFETY_VERIFICATION.md # Safety guidelines
-├── samples/                    # Sample data and examples
-│   ├── dataElements.json      # Sample data elements
-│   ├── rules.json             # Sample rules
-│   └── *.json                 # Other sample files
-└── temp/                       # Temporary files
-```
+### 3. Domain Tracking Audit (`domain_tracking_audit.py`)
+- **Multi-Component Scanning**: Analyzes rules, data elements, and extensions
+- **Tracking Domain Detection**: Identifies 134+ advertising and tracking domains
+- **Comprehensive Coverage**: Social media, analytics, DSPs, SSPs, and more
 
-## 🛠 Setup
+## 📋 Prerequisites
 
-### Prerequisites
-- Node.js (v14+)
 - Python 3.7+
-- Adobe Developer Console access
+- Adobe Launch API credentials
+- Required Python packages (see `config/requirements.txt`)
 
-### Installation
+## 🛠️ Installation
 
-1. **Clone/Download the project**
-2. **Install Node.js dependencies:**
+1. **Clone the repository**:
    ```bash
-   cd dataFinder
-   npm install
+   git clone https://github.com/[your-username]/pixel-auditor.git
+   cd pixel-auditor
    ```
 
-3. **Install Python dependencies:**
+2. **Install dependencies**:
    ```bash
    pip install -r config/requirements.txt
    ```
 
-4. **Configure Adobe API credentials:**
-   - Copy `config/adobe-credentials.json` and add your credentials:
-   ```json
-   {
-     "apiKey": "YOUR_API_KEY_HERE",
-     "orgId": "YOUR_ORG_ID_HERE", 
-     "accessToken": "YOUR_ACCESS_TOKEN_HERE"
-   }
-   ```
+3. **Configure credentials**:
+   - Copy `config/adobe-credentials.template.json` to `config/adobe-api-credentials.json`
+   - Fill in your Adobe Launch API credentials:
+     ```json
+     {
+       "accessToken": "your_access_token",
+       "apiKey": "your_api_key",
+       "companyId": "your_company_id"
+     }
+     ```
 
-## 📋 Usage
+## 🎮 Usage
 
-### Main Reactor API Analyzer
-
-The primary tool for comprehensive Adobe Launch analysis:
-
+### Pixel Rules Audit
 ```bash
-# Show all available options
-node scripts/reactorApiChecker.js --help
-
-# List all properties in your organization
-node scripts/reactorApiChecker.js --list-properties
-
-# Perform comprehensive analysis (with interactive property selection)
-node scripts/reactorApiChecker.js --analyze
-
-# Analyze a specific property
-node scripts/reactorApiChecker.js --analyze --property "Southwest .com and swabiz"
-
-# Check specific data element usage
-node scripts/reactorApiChecker.js --check "hostname" --property "SWA Getaways UI"
-
-# Quick test of a data element (sample of rules)
-node scripts/reactorApiChecker.js --quick-test "search.packagetype" --property "SWA Getaways UI"
-
-# List all rules in a property
-node scripts/reactorApiChecker.js --list-rules --property "Southwest .com and swabiz"
-
-# Get detailed information about a specific rule
-node scripts/reactorApiChecker.js --rule "RLd02d80e6f5844f19a0d3a3cb15996e2a"
+python scripts/pixel_rules_audit.py
 ```
+- Select a property from the list
+- Review compliance results
+- Check detailed reports in `outputs/audit_results/`
 
-### Python Audit Scripts
-
-Specialized auditing tools for pixel tracking and data layer analysis:
-
+### Data Element Audit
 ```bash
-# Run data layer audit
-cd scripts && python data_a_audit.py
-
-# Run pixel rules audit  
-cd scripts && python pixel_rules_audit.py
-
-# Run domain tracking audit
-cd scripts && python domain_tracking_audit.py
+python scripts/data_a_audit.py
 ```
+- Choose between specific property or comprehensive audit
+- Analyze data element usage patterns
+- Review unused elements and references
+
+### Domain Tracking Audit
+```bash
+python scripts/domain_tracking_audit.py
+```
+- Select property for domain analysis
+- Review tracking domain detection results
+- Check compliance across all components
 
 ## 📊 Output Files
 
-### Analysis Results (`outputs/analysis_results/`)
-- `reactor_api_analysis_results.json` - Complete analysis with usage details
-- `reactor_api_unused_data_elements.txt` - List of unused data elements
-- `southwest_*.json` - Property-specific analysis results
-- `southwest_*.md` - Analysis summaries and reports
+All audit results are saved to `outputs/audit_results/` with timestamps:
+- `pixel_rules_audit_[property_id]_[timestamp].json`
+- `data_a_search_results_[property_id]_[timestamp].json`
+- `domain_tracking_audit_[property_id]_[timestamp].json`
 
-### Rule Details (`outputs/rule_details/`)
-- `rule_details_[RULE_ID].json` - Detailed rule component information
+## 🔍 Tracking Domains Detected
 
-### Audit Results (`outputs/audit_results/`)
-- `pixel_rules_audit_*.json` - Pixel tracking audit results
-- `data_a_search_results_*.json` - Data layer search results
-- `domain_tracking_audit_*.json` - Domain tracking results
+The toolkit detects 134+ tracking domains including:
 
-## 🔍 Key Features Explained
+### Social Media Tracking
+- Facebook, LinkedIn, Pinterest, Snapchat, TikTok, Reddit, Quora
 
-### Comprehensive Search Logic
-The analyzer searches for data element usage in:
-- **Rule Components**: Standard settings and custom JavaScript code
-- **Extensions**: Configuration settings and custom code sections
-- **Cross-References**: Data elements that reference other data elements
+### Google Ecosystem
+- Google Tag Manager, Google Analytics, DoubleClick, Google Ad Services
 
-### Search Patterns
-- `%dataElementName%` - Standard Launch syntax
-- `_satellite.getVar("dataElementName")` - JavaScript API calls
-- Custom code sections: `customSetup.source`, `source`, `code` fields
+### Advertising Platforms
+- Microsoft/Bing, Amazon Advertising, various DSPs and SSPs
 
-### Property Selection
-- Interactive selection from all available properties
-- Direct property specification via `--property` flag
-- Automatic property discovery and listing
+### Analytics & Customer Data
+- Segment, Mixpanel, Heap Analytics, Tealium
 
-## 🚨 Important Notes
+### A/B Testing & Optimization
+- Optimizely, Visual Website Optimizer
 
-### Data Element Usage Detection
-The analyzer now correctly identifies data elements used in:
-- ✅ Rule component custom JavaScript code
-- ✅ Extension custom code sections (e.g., Adobe Analytics custom setup)
-- ✅ Cross-references between data elements
-- ✅ All standard Launch configuration fields
+### User Experience & Heatmaps
+- Hotjar, FullStory, Mouseflow, Crazy Egg, Contentsquare
 
-### API Rate Limiting
-- The tool includes built-in delays to respect Adobe API limits
-- Large properties may take several minutes to analyze completely
-- Use `--quick-test` for faster validation of specific elements
+### Marketing Automation
+- HubSpot, Marketo, Pardot, Klaviyo, Customer.io, Iterable
 
-### Credentials Security
-- Never commit `adobe-credentials.json` to version control
-- Access tokens expire every 24 hours and need refreshing
-- Use environment variables for CI/CD environments
+### Affiliate Marketing
+- Impact, Rakuten, CJ Affiliate, ShareASale, Awin, Partnerize
+
+## 📁 Project Structure
+
+```
+pixel-auditor/
+├── config/
+│   ├── adobe-api-credentials.json      # API credentials
+│   ├── adobe-credentials.template.json  # Template for credentials
+│   └── requirements.txt                # Python dependencies
+├── docs/
+│   ├── README.md                       # This file
+│   ├── DOCUMENTATION_INDEX.md          # Documentation index
+│   ├── python_audit_readme.md         # Python audit documentation
+│   ├── REACTOR_API_COMPARISON.md      # API comparison docs
+│   └── SAFETY_VERIFICATION.md         # Safety verification docs
+├── outputs/
+│   ├── analysis_results/              # Analysis output files
+│   └── audit_results/                 # Audit result files
+├── samples/                           # Sample data files
+├── scripts/
+│   ├── data_a_audit.py               # Data element audit script
+│   ├── domain_tracking_audit.py     # Domain tracking audit script
+│   ├── pixel_rules_audit.py         # Pixel rules audit script
+│   ├── reactorApiChecker.js         # JavaScript API checker
+│   └── validateToken.js             # Token validation script
+└── temp/                            # Temporary files
+```
+
+## 🔧 Configuration
+
+### Adobe Launch API Setup
+1. Obtain API credentials from Adobe Launch
+2. Configure `config/adobe-api-credentials.json` with:
+   - `accessToken`: Your Adobe Launch API access token
+   - `apiKey`: Your Adobe Launch API key
+   - `companyId`: Your Adobe Launch company ID
+
+### Customization
+- Modify `TRACKING_DOMAINS` list in scripts to add/remove domains
+- Adjust privacy condition values as needed
+- Customize output formats and reporting
+
+## 📈 Sample Output
+
+### Pixel Rules Audit Results
+```
+🚨 TRACKING RULES COMPLIANCE AUDIT RESULTS:
+   Property: Southwest .com and swabiz
+   Detection method: Domain-based
+   Total rules scanned: 549
+   Rules with tracking domains found: 78
+   Unique tracking domains detected: 13
+   Rules with OnetrustActiveGroups condition: 66
+   Rules with Cookie OPT_OUT condition: 76
+   Rules with BOTH conditions (compliant): 66
+```
 
 ## 🤝 Contributing
 
-1. Follow the established project structure
-2. Place scripts in `scripts/`
-3. Put outputs in appropriate `outputs/` subdirectories  
-4. Update documentation for new features
-5. Test with multiple properties before committing
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-## 📚 Additional Documentation
+## 📄 License
 
-- `docs/REACTOR_API_COMPARISON.md` - API comparison and methodology
-- `docs/SAFETY_VERIFICATION.md` - Safety guidelines and best practices
-- `docs/python_audit_readme.md` - Python audit tools documentation
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🆘 Support
+
+For support and questions:
+- Create an issue in the GitHub repository
+- Check the documentation in the `docs/` folder
+- Review sample outputs in `outputs/audit_results/`
+
+## 🔄 Version History
+
+- **v1.0.0**: Initial release with pixel rules audit
+- **v1.1.0**: Added domain tracking audit
+- **v1.2.0**: Enhanced data element analysis
+- **v1.3.0**: Fixed path issues and improved reporting
 
 ---
 
-**Last Updated**: January 2025
-**Version**: 2.0 - Organized Structure with Enhanced Search Logic
+**Pixel Auditor** - Ensuring Adobe Launch compliance and optimization across your digital properties.

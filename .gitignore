@@ -1,42 +1,43 @@
-# Adobe API Credentials - NEVER COMMIT THESE
-config/adobe-credentials.json
-config/adobe-api-credentials.json
-adobe-credentials*.json
-
-# Node.js dependencies
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Python cache and dependencies
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
-env/
-venv/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
 .env
 .venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
 
-# Analysis output files (optional - you may want to keep some examples)
-outputs/analysis_results/*.json
-outputs/analysis_results/*.txt
-outputs/rule_details/*.json
-outputs/audit_results/*.json
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 
-# Keep example/template files
-!outputs/analysis_results/.gitkeep
-!outputs/rule_details/.gitkeep
-!outputs/audit_results/.gitkeep
-
-# Temporary files
-temp/
-*.tmp
-*.log
-
-# OS generated files
+# OS
 .DS_Store
 .DS_Store?
 ._*
@@ -45,13 +46,31 @@ temp/
 ehthumbs.db
 Thumbs.db
 
-# IDE files
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
+# Logs
+*.log
+logs/
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+# Credentials (keep template but ignore actual credentials)
+config/adobe-api-credentials.json
+config/adobe-credentials.json
+!config/adobe-credentials.template.json
+
+# Output files (optional - you might want to keep some for examples)
+# outputs/audit_results/*.json
+# outputs/analysis_results/*.json
+
+# Node modules (if any)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
 # Backup files
 *.bak
 *.backup
+*.old
