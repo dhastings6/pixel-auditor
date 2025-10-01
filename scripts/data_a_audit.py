@@ -956,7 +956,7 @@ def main():
     """Main function to run the data_a audit"""
     # Get the parent directory path for the credentials file
     parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    credentials_file = os.path.join(parent_dir, "adobe-api-credentials.json")
+    credentials_file = os.path.join(parent_dir, "config", "adobe-api-credentials.json")
     
     try:
         # Initialize client
@@ -996,8 +996,8 @@ def main():
                 # Search for data_a references
                 data_a_results = auditor.find_data_a_references(southwest_property_id)
                 
-                # Save results to audit_results folder
-                results_dir = os.path.join(parent_dir, "audit_results")
+                # Save results to outputs/audit_results folder
+                results_dir = os.path.join(parent_dir, "outputs", "audit_results")
                 os.makedirs(results_dir, exist_ok=True)
                 output_file = os.path.join(results_dir, f"data_a_search_results_{southwest_property_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json")
                 with open(output_file, 'w') as f:
@@ -1027,8 +1027,8 @@ def main():
             # Audit all properties
             all_results = auditor.audit_all_properties_for_data_a(properties)
             
-            # Save results to audit_results folder
-            results_dir = os.path.join(parent_dir, "audit_results")
+            # Save results to outputs/audit_results folder
+            results_dir = os.path.join(parent_dir, "outputs", "audit_results")
             os.makedirs(results_dir, exist_ok=True)
             output_file = os.path.join(results_dir, f"data_a_comprehensive_audit_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json")
             with open(output_file, 'w') as f:

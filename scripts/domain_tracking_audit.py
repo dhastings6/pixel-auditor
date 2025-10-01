@@ -22,9 +22,9 @@ import re
 from datetime import datetime
 from typing import Dict, List, Set, Optional
 
-# Add the parent directory to the path to import modules
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from audit_scripts.data_a_audit import AdobeLaunchClient, PropertyAuditor
+# Add the current directory to the path to import modules
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+from data_a_audit import AdobeLaunchClient, PropertyAuditor
 
 # Comprehensive list of tracking and advertising domains
 TRACKING_DOMAINS = [
@@ -462,7 +462,7 @@ def main():
     """Main function to run the domain tracking audit"""
     # Get the parent directory path for the credentials file
     parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    credentials_file = os.path.join(parent_dir, "adobe-api-credentials.json")
+    credentials_file = os.path.join(parent_dir, "config", "adobe-api-credentials.json")
     
     try:
         # Initialize client
@@ -536,9 +536,9 @@ def main():
         # Perform domain tracking audit
         domain_audit_results = auditor.audit_property_for_tracking_domains(selected_property_id)
         
-        # Save results to audit_results folder
+        # Save results to outputs/audit_results folder
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-        results_dir = os.path.join(parent_dir, "audit_results")
+        results_dir = os.path.join(parent_dir, "outputs", "audit_results")
         os.makedirs(results_dir, exist_ok=True)
         output_file = os.path.join(results_dir, f"domain_tracking_audit_{selected_property_id}_{timestamp}.json")
         

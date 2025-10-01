@@ -21,7 +21,7 @@ from typing import Dict, List, Set
 
 # Add the parent directory to the path to import modules
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from audit_scripts.data_a_audit import AdobeLaunchClient, PropertyAuditor
+from scripts.data_a_audit import AdobeLaunchClient, PropertyAuditor
 
 # Comprehensive list of tracking and advertising domains
 TRACKING_DOMAINS = [
@@ -262,7 +262,7 @@ def main():
     """Main function to audit pixel rules"""
     # Get the parent directory path for the credentials file
     parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    credentials_file = os.path.join(parent_dir, "adobe-api-credentials.json")
+    credentials_file = os.path.join(parent_dir, "config", "adobe-api-credentials.json")
     
     try:
         # Initialize client
@@ -335,9 +335,9 @@ def main():
         # Audit tracking rules for compliance conditions
         pixel_audit_results = auditor.audit_tracking_rules_compliance(selected_property_id)
         
-        # Save results to audit_results folder
+        # Save results to outputs/audit_results folder
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-        results_dir = os.path.join(parent_dir, "audit_results")
+        results_dir = os.path.join(parent_dir, "outputs", "audit_results")
         output_file = os.path.join(results_dir, f"pixel_rules_audit_{selected_property_id}_{timestamp}.json")
         with open(output_file, 'w') as f:
             json.dump(pixel_audit_results, f, indent=2)
